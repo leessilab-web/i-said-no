@@ -10,6 +10,7 @@ const root = fs.mkdtempSync(path.join(os.tmpdir(), 'i-said-no-test-'));
 process.env.HOME = process.env.USERPROFILE = path.join(root, 'home');
 process.env.CLAUDE_PLUGIN_DATA = path.join(root, 'data');
 process.env.CLAUDE_PROJECT_DIR = path.join(root, 'project');
+process.env.I_SAID_NO_RULES_ONLY = '1'; // no model calls in tests
 const { mentions, pitched, parse, run, onHook } = await import('../lib.mjs');
 process.on('exit', () => fs.rmSync(root, { recursive: true, force: true }));
 
@@ -225,4 +226,35 @@ test('user messages with several things mixed in', () => {
   assert.ok(share('reopen') >= 0.9, 'reopen ' + share('reopen'));
   assert.ok(share('no') >= 0.9, 'no ' + share('no'));
   assert.ok(share('other') >= 0.7, 'other ' + share('other'));
+});
+
+// A stand-in for the model, so these run offline.
+test('the second opinion decides, and the rules step in without it', () => {
+  const file = path.join(process.env.CLAUDE_PROJECT_DIR, '.claude', 'i-said-no.md');
+  fs.writeFileSync(file, '- Firebase | words: firebase\n- Timers | words: timer\n');
+  let seen = null;
+  const says = (...names) => (items, text, said) => { seen = { items: items.map((i) => i.what), text, said }; return items.filter((i) => names.includes(i.what)); };
+  const at = (id, event, more, judge) => onHook({ hook_event_name: event, session_id: id, ...more }, judge);
+  const long = 'Here is the plan for the last level. '.repeat(6);
+
+  at('j1', 'UserPromptSubmit', { prompt: 'no timers please' });
+  at('j1', 'UserPromptSubmit', { prompt: 'on second thought, let us do it' });
+  assert.equal(at('j1', 'Stop', { last_assistant_message: long + 'A countdown at the end.' }, says()), null);
+  assert.deepEqual(seen.items, ['Firebase', 'Timers'], 'a longer reply is checked against the whole list');
+  assert.deepEqual(seen.said, ['no timers please', 'on second thought, let us do it'], 'recent messages are passed on');
+
+  at('j2', 'UserPromptSubmit', { prompt: 'write the closing line' });
+  assert.match(at('j2', 'Stop', { last_assistant_message: long + '\n> Beat the countdown!' }, says('Timers')).reason, /Timers/);
+  assert.match(seen.text, /Beat the countdown/, 'quoted drafts are included');
+  assert.equal(at('j2', 'Stop', { last_assistant_message: long + 'Timer again.' }, says('Timers')), null, 'challenged once per message');
+
+  at('j3', 'UserPromptSubmit', { prompt: 'go on' });
+  seen = null;
+  assert.equal(at('j3', 'Stop', { last_assistant_message: 'Done.' }, says('Timers')), null);
+  assert.equal(seen, null, 'a short reply that names nothing is not checked');
+  assert.match(at('j3', 'Stop', { last_assistant_message: 'I recommend Firebase next.' }, () => null).reason, /Firebase/, 'no answer: the rules decide');
+
+  at('j4', 'UserPromptSubmit', { prompt: 'which one?' });
+  const ask = { tool_name: 'AskUserQuestion', tool_input: { questions: [{ question: 'Which?', options: [{ label: 'Firebase' }, { label: 'Supabase' }] }] } };
+  assert.equal(at('j4', 'PreToolUse', ask, says('Firebase')).hookSpecificOutput.permissionDecision, 'deny');
 });

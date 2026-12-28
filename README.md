@@ -54,7 +54,9 @@ Changed your mind? Ask for it ("let's try the popup after all") and it's open ag
 
 Each item is challenged at most once per message, so Claude can't get stuck.
 
-The checks are plain word matching. They use no model and no network. Only the text handed to Claude uses tokens: the names at the start, and a few lines when something matches.
+Before a reply, question or plan is let through, a small Claude model (Haiku) reads it next to your list and your last few messages, and decides whether it really brings a rejected idea back. It runs through your own Claude Code login, so nothing goes anywhere your conversation doesn't already go. This counts toward your usage: about 1,600 tokens in and 350 out per check, and 5 to 7 seconds after Claude's reply appears. Replies of a line or two that name nothing on the list are not checked, and with an empty list nothing is.
+
+To turn that off, set the environment variable `I_SAID_NO_RULES_ONLY=1`. Plain word matching then decides, with no model and no delay, but it misses most rewordings. The same word matching steps in if the model can't be reached.
 
 ## Your list
 
@@ -65,11 +67,10 @@ It is a text file you can edit:
 
 ## Limits
 
-- It doesn't catch everything. On 196 new sentences in English and Korean, written by a model that hadn't seen the rules, version 1.1.0 caught 93 of 98 suggestions and wrongly stopped 2 of 98 others. A wrong stop costs one short extra reply.
-- Your own messages are read the same way. On 79 new messages with several things mixed in, before the last small fixes in 1.2.0, it noticed 19 of 24 rejections, kept the no after 15 of 16 complaints, and reopened 18 of 20 ideas people asked for again. If it misses a rejection, use `/i-said-no:no`.
-- It finds words, not meanings. If Claude describes the idea in words that aren't on the line, it gets through. Add the word to the line.
+- It isn't perfect. On 336 new conversations in English and Korean, written by another model to be tricky (ideas slipped in mid-sentence, renamed, put off "for later", or only mentioned), it caught 166 of 168 that brought a rejected idea back and wrongly stopped 4 of 168 others. That is 98.2% right. Small fixes were made between the three rounds, each measured on conversations not used before. A wrong stop costs one short extra reply. Word matching alone caught 64 of 168. The conversations are in `test/conversations.jsonl`, and `node test/measure.mjs` runs them again.
+- Saving depends on Claude noticing your no. In 24 messages where it was a side remark next to another request, Haiku saved all 24. If it misses one, use `/i-said-no:no`.
 - Claude's reply is already on screen when it is checked, so you see the suggestion and then the correction. Questions and plans are stopped before you see them.
-- It recognizes suggestions best in English and Korean. Japanese, Chinese, Spanish, French and German have basic support.
+- It was measured in English and Korean only. Other languages should work, but nobody has counted.
 - It reads what Claude says, not the code it writes.
 
 ## Uninstall
