@@ -2,7 +2,7 @@
 
 Say no once. Claude Code stops pitching the same idea again.
 
-[한국어](README.ko.md)
+[한국어](README.ko.md) · [![test](https://github.com/leessilab-web/i-said-no/actions/workflows/test.yml/badge.svg)](https://github.com/leessilab-web/i-said-no/actions/workflows/test.yml)
 
 You turn an idea down. Next week, in a new session, Claude suggests it again, or it comes back as "option 3". This plugin keeps a list of what you turned down and checks what Claude suggests against it.
 
@@ -33,7 +33,7 @@ You need [Node.js](https://nodejs.org) 18 or later on your PATH.
 
 ## Use
 
-Just say no the way you normally do: "don't suggest a newsletter popup again, people hate it". Claude saves it. The first time, Claude Code asks whether it may use the skill and run the command that saves it.
+Just say no the way you normally do: "don't suggest a newsletter popup again, people hate it". Claude saves it. The first time, Claude Code asks whether it may use the plugin's skill. Choose "don't ask again" if you'd rather not see that.
 
 | Command | What it does |
 | :- | :- |
@@ -77,8 +77,10 @@ It is a text file you can edit:
 ## Development
 
 ```
-node --test test/
+node --test test/no.test.mjs
 claude --plugin-dir .
 ```
+
+Found something it missed, or something it shouldn't have stopped? [Open an issue](https://github.com/leessilab-web/i-said-no/issues) with the sentence and the line from your list.
 
 MIT. Made by [LEESSI LAB](https://www.leessilab.com).

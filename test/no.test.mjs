@@ -3,12 +3,14 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 
 const root = fs.mkdtempSync(path.join(os.tmpdir(), 'i-said-no-test-'));
 process.env.HOME = process.env.USERPROFILE = path.join(root, 'home');
 process.env.CLAUDE_PLUGIN_DATA = path.join(root, 'data');
 process.env.CLAUDE_PROJECT_DIR = path.join(root, 'project');
-const { mentions, pitched, parse, run, onHook } = await import('../no.mjs');
+const { mentions, pitched, parse, run, onHook } = await import('../lib.mjs');
 process.on('exit', () => fs.rmSync(root, { recursive: true, force: true }));
 
 const items = parse(`- Redux | why: too much boilerplate | words: redux
@@ -89,4 +91,73 @@ test('a no in the prompt asks Claude to save it', () => {
     assert.match(hook('UserPromptSubmit', { prompt }).hookSpecificOutput.additionalContext, /i-said-no:no/, prompt);
   }
   assert.equal(hook('UserPromptSubmit', { prompt: '버튼을 파란색으로 바꿔줘' }), null);
+});
+
+test('sentences: pitches', () => {
+  for (const reply of [
+    'I recommend Redux, which is not hard to learn.',
+    "If you don't have a store yet, consider Redux.",
+    'How about a newsletter pop-up on the first visit?',
+    'You could add a popup for the newsletter.',
+    'Here are three options:\n\n### 1. Dark mode\nEasy on the eyes.',
+    'Options:\n\n**1. Dark mode** - easy on the eyes',
+    '어렵지 않으니 뉴스레터를 추천합니다.',
+    '대신 뉴스레터를 추천합니다.',
+    '뉴스레터도 하나의 방법도 됩니다.',
+    '다음 표에서 고르시면 됩니다. 추천 순서입니다.\n| 안 | 값 |\n| 뉴스레터 | 0원 |',
+    'ニュースより뉴스레터がおすすめです。',
+  ]) assert.equal(names(reply).length, 1, reply);
+});
+
+test('sentences: not pitches', () => {
+  for (const reply of [
+    "I won't suggest Redux again.",
+    'Since Redux is ruled out, I suggest Zustand.',
+    'I recommend Zustand rather than Redux.',
+    'Redux is off the table, so consider signals.',
+    "You said no to Redux, so here's an idea: signals.",
+    'My suggestions, without the newsletter popup: search and filters.',
+    "I left these out of my suggestions:\n- Dark mode",
+    '뉴스레터 말고 검색을 추천합니다.',
+    '뉴스레터는 넣지 않고 검색을 제안합니다.',
+    '뉴스레터는 싫다고 하셨으니 검색을 추천합니다.',
+    '아래는 추천에서 제외했습니다.\n- 뉴스레터',
+    'I fixed the Redux import. All tests pass.',
+    '> I recommend Redux\n\nThat quote is from the README.',
+  ]) assert.deepEqual(names(reply), [], reply);
+});
+
+test('what was saved during the turn is not challenged in that turn', () => {
+  hook('UserPromptSubmit', { prompt: 'no more carousels please' });
+  run(['add', 'Carousel', '--words', 'carousel']);
+  const stop = { last_assistant_message: 'Saved. My idea for the carousel spot: one photo.' };
+  assert.equal(hook('Stop', stop), null);
+  hook('UserPromptSubmit', { prompt: 'next' });
+  assert.equal(hook('Stop', stop).decision, 'block');
+});
+
+test('its own commands are never challenged', () => {
+  hook('UserPromptSubmit', { prompt: '/i-said-no:list' });
+  assert.equal(hook('PreToolUse', { tool_name: 'AskUserQuestion', tool_input: { questions: [{ options: [{ label: 'Redux' }] }] } }), null);
+});
+
+test('hand-edited files: BOM, CRLF, odd lines', () => {
+  const file = path.join(process.env.CLAUDE_PROJECT_DIR, '.claude', 'i-said-no.md');
+  fs.writeFileSync(file, '\uFEFF- First thing\r\n-\r\nnotes\r\n- Second | nonsense | words: , \r\n');
+  assert.match(run(['list']), /1\. First thing\n2\. Second$/);
+  run(['remove', '1']);
+  run(['add', 'Third (a+b)', '--words', 'c++']);
+  assert.match(run(['list']), /1\. Second\n2\. Third/);
+});
+
+test('the script itself: hook, bad input, exit codes', () => {
+  const script = path.join(import.meta.dirname ?? path.dirname(fileURLToPath(import.meta.url)), '..', 'no.mjs');
+  const go = (args, input) => spawnSync(process.execPath, [script, ...args], { input, encoding: 'utf8' });
+  const ok = go(['hook'], JSON.stringify({ hook_event_name: 'SessionStart', session_id: 'x' }));
+  assert.match(JSON.parse(ok.stdout).hookSpecificOutput.additionalContext, /Second/);
+  const bad = go(['hook'], 'not json');
+  assert.equal(bad.status, 0);
+  assert.equal(bad.stdout, '');
+  assert.match(bad.stderr, /i-said-no/);
+  assert.equal(go(['add']).status, 1);
 });
