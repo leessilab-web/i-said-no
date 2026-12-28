@@ -87,14 +87,38 @@ export const mentions = (text, word) => locate(text, word) !== null;
 
 const hits = (items, text) => items.filter((i) => i.words.some((w) => mentions(text, w)));
 
-// The user turning something down.
+// The user turning something down, anywhere in the message. It only leads to a hint, and Claude decides, so it leans towards yes.
 const SAID_NO = new RegExp([
-  String.raw`^\s*(no|nope|nah)\b`,
-  String.raw`\b(never (again|suggest|use|add|do|want|propose)|(don'?t|do not) (want|suggest|add|use|propose|bring|ever)|no more|stop (suggesting|adding|proposing|using|bringing)|drop (it|this|that|the)|scrap|forget (it|about)|get rid of|not doing|i said no|hate)\b`,
-  '하지\\s?마|안\\s?할\\s?(거|래)|안\\s?해|접어|접자|접을|빼\\s?줘|빼라|삭제|없애|필요\\s?없|싫|별로|다시는|그만|말라고|아니라고',
-  'やめ|いらない|要らない|二度と|不要|别再|不想',
-  String.raw`\b(no quiero|nunca m[aá]s|plus jamais|je ne veux pas|nicht mehr|will ich nicht)\b`,
+  String.raw`(^|[.,:;!?\n]|\b(but|and|so|also|please|thing)) *(no|nope|nah)\b(?! (wait|worries|problem|idea|rush|longer|one|matter|clue))`,
+  String.raw`\b(never|(don['’]?t|do not) (want|need|suggest|add|use|propose|bring|ever)|no more|stop (suggesting|adding|proposing|using|bringing)|drop (it|this|that|the)|scrap|skip (the|this|that|it|any)|forget (it|about|the|[^,.!?\n]{2,40}[,.!\n])|get rid of|i said no|hate|final (answer|decision)|not for me|(is|are|stays?) out|no matter what|let['’]?s not|not (doing|using|going|gonna|adding|bringing|worth)|(we|i)['’]?(re|m) (staying|sticking) with|won['’]?t (use|be using|need)|(decided|voting) against|no way|rip (it |that )?out|over my dead)\b`,
+  '하지\\s?마|쓰지\\s?마|넣지\\s?마|안\\s?(할|하|해|합|쓸|쓰(?!는 ?(거|것|파|코|클|import))|써(?![지져])|씀|만들|넣|함)|접(어|자|을|음|기로|었)|빼(고|\\s?줘|라|\\s?주|자|버)|삭제|없애|필요\\s?없|싫|별로|다시는|그만|말라고|말고|아니라고|질렸|거절|않기로|안 물어|됐(어|고|습)|관두|포기',
+  'やめ|いらない|要らない|二度と|不要|别再|不想|不用',
+  String.raw`\b(no quiero|nunca|plus jamais|je ne veux pas|nicht mehr|will ich nicht|kein\w*)\b`,
 ].join('|'), 'iu');
+
+// The user complaining that it came up again.
+const STILL_NO = new RegExp([
+  String.raw`\bagain ?[?!]|\b(already|just) (said|told)|\bsaid (no|we) .{0,25}(twice|times|don['’]?t|already)|\bstop (asking|suggesting|adding|bringing|pushing)|\boff the table|\bstill (a )?no\b|\beven th(o|ough)\b|\bkeeps? (on )?(suggest|add|bring|push|com|sneak|putt)ing|\b(showed|came|popped|crept|snuck) (up|back|in)|\bhow many times|\bas i said|\bsaid (that|this|so) already|\bwhy (is|are|did|do|does) .{0,30}(again|still|back)\b`,
+  '또 .{0,25}(나|추천|쓰자|얘기|이야기|생기|생겼|꺼|제안|넣|권|들어)|자꾸|계속 .{0,12}(나|넣|추천|제안|꺼|import|권|쓰)|몇\\s?번|했잖|랬잖|말했|기억\\s?(안|좀|해)|왜 .{0,20}(넣|들어|추천|나와|나오|권)',
+  'また.{0,15}(提案|出)|何度|又.{0,10}(推荐|建议|提)|说过',
+].join('|'), 'iu');
+
+// The user taking the no back: outright, or by asking for the thing itself.
+const REOPENS = new RegExp([
+  String.raw`\b(changed my mind|after all|i was wrong|second thoughts?|i take (it|that) back|reconsider\w*|revisit\w*|bring(ing)? back|give .{0,30} a (try|shot|go|chance)|(said|told|turned|dropped|rejected|ruled) .{0,60}\bbut\b)`,
+  '(생각|마음|맘)(이|을)? ?(바뀌|바뀜|바꿨|바꾸)|없던 ?(걸|일)로|생각해 ?보니|내가 틀|다시 .{0,8}(넣|살리|살려|해\\s?(보|줘|주)|써|쓰|하자|추가|만들|도입|켜|붙|검토|고려)|(싫다|안 한다|안 쓴다|필요\\s?없다|말라|빼라|빼자|접자|됐다|별로라)(고)? ?(했|그랬|말했).{0,8}(는데|지만|은데)',
+  'やっぱり|改变主意|还是要',
+].join('|'), 'iu');
+const ASKS_FOR = new RegExp([
+  String.raw`\b(let['’]?s|can (we|you)|could (we|you)|i (want|need)|we need|i['’]d like|please|fine|ok(ay)?|go ahead|add|use|try|set up|implement|install)\b`,
+  '(넣|추가|써|쓰|해|하|살려|붙여|만들|도입|적용|달아|깔)\\S{0,8}\\s?(줘|주세요|주라|주시|달라|자|보자|볼까|싶|할래|볼래|봐)',
+].join('|'), 'iu');
+
+function reopens(item, prompt) {
+  if (STILL_NO.test(prompt)) return false;
+  if (REOPENS.test(prompt)) return true;
+  return prompt.split(/[\n.!?。]+(?=\s|$)/).some((s) => hits([item], s).length && ASKS_FOR.test(s) && !SAID_NO.test(s));
+}
 
 // The user asking for ideas, or a line that introduces a list of them.
 const IDEAS = new RegExp([
@@ -108,10 +132,10 @@ const IDEAS = new RegExp([
 const AHEAD = new RegExp([
   String.raw`\b(i|we|you|it|that|this|he|she|they|there)['’](ll|d)\b|\b(i|we) (can|will)\b|\byou can (also |always )?(add|use|try|go|pick|drop|put)\b|\b(would|could|should|might|shall)\b`,
   String.raw`\b(let me|let['’]?s|going to|want me to|how about|what about|have you (thought|considered|tried)|why not|consider(ing)?|recommend\w*|suggest\w*|propos\w*|(my|top|best|first|safe|solid|natural|obvious) (pick|choice|bet|option)|worth (a|adding|trying|picking|using|considering|it)|is worth)\b`,
-  String.raw`\b(an? \w* ?(option|idea|alternative|approach|route|way|fit|fallback|choice)|(option|idea|alternative|approach|route|way|fallback|choice|plan|step) (is|would|here)|(my|one|another|quick) (idea|suggestion|thought)|fallback|stopgap|good fit|go(ing)? with|opt for|reach for|switch to|happy to)\b`,
+  String.raw`\b((an?|the|one) (\w+ ){0,2}(option|idea|alternative|approach|route|way|fit|fallback|choice)|(option|idea|alternative|approach|route|way|fallback|choice|plan|step) (is|would|here)|(my|one|another|quick) (idea|suggestion|thought)|fallback|stopgap|good fit|go(ing)? with|opt for|reach for|switch to|happy to)\b`,
   String.raw`\bi['’]?(m| am) (now |also )?(adding|using|putting|introducing|including)\b|\bi(['’]ve| have)? (also |now |just )?(added|included|introduced|put in|dropped in)\b`,
   String.raw`(^|[,;:] )\W*(then |just |simply |maybe |and )*(add|use|try|run|put|drop|include|introduce|start with|go|pick|choose|pair|consider|bring)\b`,
-  '겠|까요|게요|세요|시죠|하죠|하자|봅시다|거예요|것 같|좋|나을|낫|나은|유리|편이|쪽(이|으로|을)|방법|권(해|합|하|장)|추천|제안|어떨|어때|어떤가|예정|도 (됩|돼|되)|가능합니다|도움|효과|효율|어울|적합|알맞|맞습니다|무난|충분|(가장|제일) [가-힣]+(니다|요)|[가-힣]면 ',
+  '겠|까요|게요|세요|시죠|하죠|하자|봅시다|거예요|것 같|좋|나을|낫|나은|유리|편이|쪽(이|으로|을)|방법|고려|검토|될 수 있|안(이|도|입니다)|만(해|합니다|한)|권(해|합|하|장)|추천|제안|어떨|어때|어떤가|예정|도 (됩|돼|되)|가능합니다|도움|효과|효율|어울|적합|알맞|맞습니다|무난|충분|(가장|제일) [가-힣]+(니다|요)|[가-힣]면 ',
   '(을|를|도) .{0,20}(추가|넣어|넣었|붙여|붙였|적용|도입|달아|달았|얹)',
   'おすすめ|提案|どうでしょう|しょう|ましょう|できます|いかが|建议|推荐|可以|不妨|要不要|我会',
   String.raw`\b(recomiendo|sugiero|propongo|podr[ií]a\w*|podemos|voy a|je recommande|je propose|pourrait|pourrions|je vais|empfehle|vorschlag\w*|könnte\w*|ich würde|ich werde)\b`,
@@ -119,7 +143,7 @@ const AHEAD = new RegExp([
 
 // A sentence about what already is or happened.
 const REPORTS = new RegExp([
-  String.raw`\b(error|errors|crash\w*|bug|fail(s|ed|ing|ure)?|caused by|comes from|because (the|of)|already (has|have|had|uses?|there|exists?|in place|supports?)|traced to)\b`,
+  String.raw`\b(errors?(?!-)|crash\w*|bug|fail(s|ed|ing|ure)?|caused by|comes from|because (the|of)|already (has|have|had|uses?|there|exists?|in place|supports?)|traced to)\b`,
   '때문|원인|이유는|이미|오류|에러|버그|실패|던 ',
 ].join('|'), 'iu');
 
@@ -145,9 +169,9 @@ function ahead(sentence, [, end]) {
 // Claude acknowledging the no instead of pitching: "instead of Redux", "Redux is ruled out", "뉴스레터 대신".
 // Only the words right around the name count, so "Redux, which is not hard" is still a pitch.
 const NO_BEFORE = new RegExp([
-  String.raw`\b(not|never|cannot|without|no longer|no|instead of|rather than|avoid\w*|skip\w*|remov\w+|delet\w+|exclud\w+|except|beyond|besides|ruled out|turned down|rejected|said no to|left out|dropped|leaving out|other than|stripped|got rid of|replac\w+|nothing like)\b|n['’]t\b`,
-  // Work on something that is already there.
-  String.raw`\b(fix|renam|debug|repair|investigat|upgrad|restart|clean|check|test)\w*\b`,
+  String.raw`\b(not|never|cannot|without|no longer|no|instead of|rather than|except|(decided|voted) against|declined|vetoed|beyond|besides|ruled out|turned down|rejected|said no to|left out|dropped|leaving out|other than|got rid of|nothing like)\b|n['’]t\b`,
+  // Taking it out, or work on something that is already there. Only right before the name: "removing the last Redux import".
+  String.raw`\b(avoid|skip|remov|delet|exclud|stripp|replac|fix|renam|debug|repair|investigat|upgrad|restart|clean|check|test)\w*(\W+\w+){0,3}\W*$`,
   '不(建议|推荐|再|要|用)|没有|排除|除了|而不是',
   String.raw`\b(sin|evit\w+|en vez de|en lugar de|sans|éviter|au lieu d|plutôt que|ohne|kein\w*|nicht|statt)\b`,
 ].join('|'), 'iu');
@@ -155,8 +179,8 @@ const NO_AFTER = new RegExp([
   String.raw`^\W*(is|are|was|were|stays?|has been|have been)? ?((now |already )?(ruled out|turned down|rejected|out\b|off the (table|list)|left out|excluded|dropped|skipped|removed|deleted|gone|taken out|stripped|replaced))`,
   String.raw`^\W*(\w+ ){0,2}(overkill|unnecessary|excessive|pointless|too much)\b|^\W*would (only|just) \w+`,
   String.raw`^\W*((is|are|was|were|do|does|did|will|would) ?(not|n['’]t)|won['’]t|aside)\b`,
-  String.raw`\b(you (said no|turned|ruled|rejected|didn['’]t want|don['’]t want))\b`,
-  '^[^,.]{0,14}(대신|말고|빼고|뺀|뺐|뺄|빼는|제외|없이|없는|없앤|없앴|접으|접은|접었|퇴짜|거절|삭제|지웠|싫|안 (하|쓰|넣|권|만)|아닌|(지|지는|지도) ?(않|말|마|못)|(아직 )?남아 ?있)',
+  String.raw`\byou(['’]ve| have|['’]d| had)? (already |just )?(said no|turned|ruled|rejected|declined|vetoed|decided against|didn['’]t want|don['’]t want)\b`,
+  '^[^,.]{0,14}(대신|말고|빼고|뺀|뺐|뺄|빼는|제외|없이|없는|없앤|없앴|접으|접은|접었|퇴짜|거절|삭제|지웠|싫|안 (하|쓰|넣|권|만)|걷어|들어내|치우|지우|제거|아닌|(지|지는|지도) ?(않|말|마|못)|(아직 )?남아 ?있)',
   '[가-힣]면 .{0,12}(오히려|어려|막히|느려|깨지|복잡해|위험)',
   '^(은|는|이|가)[^.]{0,20}(과해|과하|과합|부담|불필요|무리)',
   '^(은|는)[^.]{0,60}(지|지는|지도) ?(않|말|못)',
@@ -254,16 +278,16 @@ export function onHook(input) {
     if (!items.length) return null;
     const shown = items.slice(-MAX_AT_START);
     const more = items.length - shown.length;
-    return context(event, `The user already said no to these. Don't suggest them again, not even as a fallback, unless the user brings them up:\n${shown.map((i) => '- ' + i.what).join('\n')}${more ? `\n(${more} older ones are checked automatically.)` : ''}`);
+    return context(event, `The user already said no to these. Don't suggest them again, not even as a fallback, and don't point out that you left them out, unless the user brings them up:\n${shown.map((i) => '- ' + i.what).join('\n')}${more ? `\n(${more} older ones are checked automatically.)` : ''}`);
   }
 
   if (event === 'UserPromptSubmit') {
     const prompt = (input.prompt ?? '').replace(/<pasted_content[\s\S]*?<\/pasted_content[^>]*>/g, '');
     const ownCommand = /^\s*\/i-said-no:/.test(prompt);
     const raised = ownCommand ? items : hits(items, prompt);
-    // Bringing something up without another no reopens it for the rest of the session.
+    // Asking for it reopens it for the rest of the session. A complaint or a passing mention doesn't.
     const reopened = getState(input.session_id).reopened ?? [];
-    if (!ownCommand && !SAID_NO.test(prompt)) reopened.push(...raised.map((i) => i.what));
+    if (!ownCommand) reopened.push(...raised.filter((i) => reopens(i, prompt)).map((i) => i.what));
     setState(input.session_id, {
       reopened: [...new Set(reopened)],
       known: items.map((i) => i.what),
@@ -286,14 +310,14 @@ export function onHook(input) {
     const bad = offered(open, input.tool_name, input.tool_input ?? {});
     if (!bad.length) return null;
     setState(input.session_id, { ...state, stopped: [...state.stopped, ...bad.map((i) => i.what)] });
-    return { hookSpecificOutput: { hookEventName: event, permissionDecision: 'deny', permissionDecisionReason: `The user already said no to:\n${bad.map(line).join('\n')}\nTake it out and send this again. If it is really about something else, send it again as it is and it will go through.` } };
+    return { hookSpecificOutput: { hookEventName: event, permissionDecision: 'deny', permissionDecisionReason: `The user already said no to:\n${bad.map(line).join('\n')}\nTake it out and send this again. If the user has asked for it since, or this is about something else, send it again as it is and it will go through.` } };
   }
 
   if (event === 'Stop' && !input.stop_hook_active) {
     const bad = pitched(open, input.last_assistant_message ?? '', state.asked);
     if (!bad.length) return null;
     setState(input.session_id, { ...state, stopped: [...state.stopped, ...bad.map((i) => i.what)] });
-    return { decision: 'block', reason: `Your reply seems to suggest or add something the user already said no to:\n${bad.map(line).join('\n')}\nIf it does, take it back in one short sentence in the user's language, undo it if you already added it, and offer something different. If it doesn't, just finish without comment.` };
+    return { decision: 'block', reason: `Your reply seems to suggest or add something the user already said no to:\n${bad.map(line).join('\n')}\nIf it does, take it back in one short sentence in the user's language, undo it if you already added it, and offer something different. If it doesn't, or the user has asked for it since, just finish without comment.` };
   }
   return null;
 }

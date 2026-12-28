@@ -1,0 +1,159 @@
+{"thing":"dark mode toggle","text":"ok the settings page looks decent now but the footer padding is off on mobile, can you fix that. and just so we're clear, no dark mode toggle, I don't want it in this app, not now and not later. also rename Header to TopBar everywhere pls","label":"no"}
+{"thing":"Redux","text":"we are not using Redux. I've decided, context + a couple hooks is enough for this size of app. so please rip out the half-written store folder and make the cart state work with useReducer instead. thx, the last refactor was great btw","label":"no"}
+{"thing":"GraphQL","text":"Dont suggest GraphQL for the api, its overkill for 4 endpoints and I'm done discussing it. Just add pagination to /orders and fix the 500 you get when the page param is missing","label":"no"}
+{"thing":"microservices","text":"can u look at why the build takes 6 min?? also skip the whole microservices idea, we're a team of two and I'm never splitting this into services. keep it a monolith. add a note in the README saying that","label":"no"}
+{"thing":"emoji in commit messages","text":"Write the commit for this change please. plain text only, no emoji in commit messages, I hate them and that goes for every commit from now on. also what does git rebase --onto actually do, I never get it","label":"no"}
+{"thing":"telemetry","text":"before you add the analytics helper: no telemetry of any kind in this project, nothing phoning home, my users would riot. just do the local logging to a file and make the log rotate daily","label":"no"}
+{"thing":"Tailwind","text":"I tried Tailwind on the last project and it made me miserable so we're staying with plain CSS here, final answer. can you tidy styles.css, there's like 200 lines of duplicate rules in there","label":"no"}
+{"thing":"pre-commit hooks","text":"love the new test runner honestly. but no pre-commit hooks please, they slow me down and I will just bypass them anyway. a CI check is fine. can you set up the github action for node 20","label":"no"}
+{"thing":"ORM","text":"lets not bring in an ORM. raw SQL with a small query helper is what I want, I've been burned too many times by magic. write the helper for users table and show me a safe way to do the parametrized insert","label":"no"}
+{"thing":"auto-formatting on save","text":"hey disable auto-formatting on save in the workspace settings, I don't want it ever again, it keeps wrecking my diffs. and while you're there could you explain why my tsconfig paths arent resolving in jest","label":"no"}
+{"thing":"Kubernetes","text":"Thanks but I'm not going to deploy on Kubernetes, one VPS with systemd is plenty. please write the systemd unit for the worker and make it restart on failure with a 5s delay","label":"no"}
+{"thing":"AI-generated alt text","text":"the gallery component works, nice. one thing: forget AI-generated alt text, I'll write the alt text by hand, it's a rule for this site. now can you make the lightbox close on escape","label":"no"}
+{"thing":"Storybook","text":"ok you know what, I was wrong about Storybook. I said no before but the designers keep asking to see components in isolation so lets set it up, just the basics for the Button and Card. also bump vite to the latest","label":"reopen"}
+{"thing":"Redis cache","text":"remember when I shot down the Redis cache? yeah the db is dying under load now so I changed my mind, please add it for the product list with a 60s ttl. and why is my docker build ignoring .dockerignore","label":"reopen"}
+{"thing":"feature flags","text":"ugh fine, feature flags it is. I resisted because it felt like extra complexity but the release last night proved me wrong. can u add a simple env-based flag system and wrap the new checkout in one","label":"reopen"}
+{"thing":"snapshot tests","text":"let's bring back snapshot tests for the email templates. I banned them earlier because they were noisy but for the templates its actually the right thing. keep the other tests as they are. also the coverage report is showing 0% for utils, weird","label":"reopen"}
+{"thing":"monorepo","text":"so about the monorepo, I know I told you to drop it, but having three repos with copy pasted types is killing me. can you sketch how we would move to a pnpm workspace? no need to do it yet, just the plan","label":"reopen"}
+{"thing":"WebSockets","text":"Okay I take it back, use WebSockets for the live notifications. polling every 3 seconds is silly and my earlier objection about infra doesnt matter anymore since we moved hosts. also fix the typo in the toast message, it says 'sucess'","label":"reopen"}
+{"thing":"Prisma","text":"you were right about Prisma. i said never but the hand-written queries are a mess now. can you add it and port just the users and posts models? leave the rest for later. thanks!!","label":"reopen"}
+{"thing":"code splitting","text":"can we do code splitting after all? I said no last week since I thought it'd break the router, but the bundle is 2MB and the lighthouse score is bad. start with the admin routes. also my terminal font looks tiny, lol, unrelated","label":"reopen"}
+{"thing":"ESLint strict mode","text":"turn ESLint strict mode back on. I know I turned it off cuz of the 300 warnings but I'd rather fix them gradually. only apply it to src/api for now and tell me how many errors it finds","label":"reopen"}
+{"thing":"pytest-xdist","text":"i want pytest-xdist back in the dev requirements, my earlier no was because of the flaky db tests but I fixed the fixtures. add it, run the suite with -n 4 and tell me if anything breaks","label":"reopen"}
+{"thing":"unit test generation","text":"why did you offer unit test generation AGAIN?? I told you I write my own tests. stop suggesting it. anyway, the parser still crashes on empty input, can you look","label":"still_no"}
+{"thing":"inline comments","text":"you keep putting inline comments all over the code even though I said I dont want them. remove the ones you added in utils.py and from now on just leave the code clean. also add type hints to the two public functions","label":"still_no"}
+{"thing":"Kubernetes","text":"seriously, Kubernetes again? I already said no to that twice. it's a single VPS. please just fix the nginx config, the websocket upgrade headers are missing and the app drops connections","label":"still_no"}
+{"thing":"the sidebar redesign","text":"I thought we agreed the sidebar redesign was off the table? it showed up in your plan again. cut it out of the plan, and move on to the search bar bug where it clears when I hit enter","label":"still_no"}
+{"thing":"async rewrite","text":"no async rewrite. I rejected that already, and I'm irritated that it's in the todo list again. delete that item, and then help me find out why the sync version leaks file handles","label":"still_no"}
+{"thing":"CSS modules","text":"you used CSS modules in the new component even tho I said we dont do that here. please redo it with the global stylesheet classes like the rest. and the modal is still not centered on safari, fyi","label":"still_no"}
+{"thing":"emoji logging","text":"hey the logger output has emoji in it again, i told you i dont want emoji logging, it breaks my grep patterns. strip them all out. then explain what the flush interval option does","label":"still_no"}
+{"thing":"Copilot-style autocomplete","text":"stop asking if I want Copilot-style autocomplete wired into the editor plugin, my answer was no last time and its still no. just finish the keyboard shortcut handler and add a test for the escape key","label":"still_no"}
+{"thing":"Jest","text":"the Jest run fails on the date test, it says expected 2026-12-29 received undefined, super annoying. can you find out what's wrong with the mock clock? thanks, the rest of the suite is great","label":"other"}
+{"thing":"cache layer","text":"delete the old cache layer folder, we replaced it last sprint and nothing imports it anymore. then run the linter and tell me what is left broken","label":"other"}
+{"thing":"webpack","text":"stop the webpack dev server that's running in the background, its eating my ram. then can you show me the current config for the css loader","label":"other"}
+{"thing":"retry logic","text":"the retry logic is terrible right now, it hammers the api with no backoff and sometimes loops forever. can you add exponential backoff with a max of 5 tries? also what's the difference between jitter and plain backoff","label":"other"}
+{"thing":"Docker","text":"no wait, not that Dockerfile, I meant the one in /services/api, sorry. update the node version in that one to 20 and leave the other alone. Docker keeps caching the old layer so maybe add a note about --no-cache","label":"other"}
+{"thing":"TypeScript","text":"how hard would it be to convert one file to TypeScript just to try it out? like utils/date.js only. if it's a pain tell me honestly and we'll leave everything as is. also remove the unused import on line 3 of that file","label":"other"}
+{"thing":"dark mode","text":"the dark mode colors on the table are hideous, the text is almost invisible against the gray rows. bump the contrast on those and revert the border color I asked for earlier, it looked wrong","label":"other"}
+{"thing":"Prettier","text":"can you run Prettier on just the components folder? not the whole repo. and cancel that long migration script that's still running, I started it by mistake","label":"other"}
+{"thing":"GitHub Actions","text":"great, the workflow passes now. the deploy step is a bit slow tho, 4 minutes just for installing deps. can you cache node_modules in GitHub Actions and remove the old matrix entry for node 16","label":"other"}
+{"thing":"feature branch","text":"delete the stale feature branch locally, the one called old-checkout, its merged already. and tell me why git says my head is detached, I have no clue what I did","label":"other"}
+{"thing":"Redux","text":"로그인 상태 저장하는 거 만들어줘. 근데 Redux는 그냥 쓰지 말자 어차피 앱 작아서 필요없음 영원히 안써. 그리고 버튼 색 좀 더 진하게 해주고 오 이거 저번보다 빠르네 굿","label":"no"}
+{"thing":"Docker","text":"배포 스크립트 좀 봐줘요. Docker는 이제 안 쓸래요 서버 관리 귀찮아서 완전히 접음. pm2로 그냥 돌리게 해주세요","label":"no"}
+{"thing":"GraphQL","text":"api 구조 다시 짜줘 ㅠ 그리고 GraphQL 쓰자는 얘기는 이제 꺼내지마 나 그거 안해 REST로 끝. 주문 목록 페이지네이션도 넣어줘","label":"no"}
+{"thing":"Tailwind","text":"css 정리 좀. Tailwind 도입은 없던 일로 하자 팀원들이 다 싫대서 걍 기존 scss 유지할거야. 헤더 높이 줄여줘","label":"no"}
+{"thing":"Storybook","text":"컴포넌트 문서화는 주석으로만 해줘요. Storybook은 필요없어요 관리할 시간 없음 앞으로도 안씀. 그리고 아까 그 오타 고쳐줘요 '주분'->'주문'","label":"no"}
+{"thing":"Sentry","text":"에러 로깅 추가해줘. 근데 Sentry는 비용 때문에 안쓰기로 했어 이번 결정 확정이야. 그냥 파일로 로그 남기게 해줘","label":"no"}
+{"thing":"다크모드","text":"사장님 앱 화면 손봐줄래? 다크모드는 안 넣을거야 손님들 나이대가 높아서 그런거 필요없음. 글자 크기는 키워줘","label":"no"}
+{"thing":"카카오 로그인","text":"회원가입 페이지 만들어줘요 이메일로만. 카카오 로그인은 넣지 마세요 수수료 얘기 나와서 접었어요 다신 안해요. 비번 찾기도 같이요","label":"no"}
+{"thing":"웹소켓","text":"실시간 알림 구현해달라 했는데 웹소켓은 접자 서버 부담됨 그냥 폴링으로 가자 이건 확정. 폴링 간격 10초로 해줘","label":"no"}
+{"thing":"Prisma","text":"db 연결 코드 짜줘. Prisma는 안 쓸게 예전에 써보고 너무 별로였음 다시는 안써. 그냥 raw 쿼리로 부탁해 ㅋㅋ","label":"no"}
+{"thing":"Jest","text":"테스트 파일 만들어줘 근데 Jest는 빼고 vitest로만. 나 Jest 이제 안 써 설정지옥이라 질렸음. 그리고 커버리지 리포트도 켜줘","label":"no"}
+{"thing":"모바일 앱","text":"일단 웹만 완성해줘요. 모바일 앱은 안 만들 겁니다 예산도 없고 그냥 반응형으로 끝낼래요. 메뉴 햄버거로 바꿔주세요","label":"no"}
+{"thing":"Redis","text":"아 생각해보니까 Redis 캐시 다시 넣자. 전에 필요없다고 했는데 접속자 늘어서 느려졌어 ㅠ 내가 틀렸음. 설정 좀 해줘 그리고 세션도 거기 저장되게","label":"reopen"}
+{"thing":"다크모드","text":"사장님 말고 손님들이 요청해서 그런데 다크모드 다시 살려줘요. 저번엔 필요없다 했는데 야간에 쓰는 분 많대요. 토글 버튼은 우측 상단에","label":"reopen"}
+{"thing":"Docker","text":"Docker 다시 쓰기로 했어. 안 쓴다고 한 거 취소야 서버 이전하는데 환경 맞추기 너무 힘들더라. Dockerfile 만들어줘 node 20 기준으로","label":"reopen"}
+{"thing":"Tailwind","text":"저번에 Tailwind 거절했었는데 마음 바뀜. 그냥 써보자 scss 관리가 더 힘들어졌어. 설치부터 해줘요 그리고 푸터 깨진것도 봐줘","label":"reopen"}
+{"thing":"카카오 로그인","text":"회원 가입률이 너무 낮아서 카카오 로그인 다시 붙여주세요. 수수료 때문에 뺐었는데 어쩔 수 없네요 ㅠㅠ 일단 개발용 키로 테스트해볼게요","label":"reopen"}
+{"thing":"Sentry","text":"야 Sentry 다시 연동해줘 비용 아까워서 뺐는데 어제 장애 원인도 못 찾고 하루 날림. 내가 졌다 ㅋㅋ dsn은 env로 빼서 해줘","label":"reopen"}
+{"thing":"웹소켓","text":"폴링은 안되겠다 서버가 더 힘들어함. 웹소켓 다시 하자 아까 하지말자고 한거 철회. 채팅 알림부터 붙여줘","label":"reopen"}
+{"thing":"Storybook","text":"디자이너랑 얘기했는데 Storybook 도입해야 할 거 같아요. 전에 안 한다고 했지만 번복할게요. 기본 세팅 해주시고 버튼 컴포넌트부터 스토리 만들어주세요","label":"reopen"}
+{"thing":"GraphQL","text":"음.. GraphQL 한번 해보자 내가 전에 싫다고 했지만 프론트에서 요청 너무 많이 날려서. 일단 상품 조회만 먼저 바꿔줘","label":"reopen"}
+{"thing":"모바일 앱","text":"모바일 앱 만들기로 결정했어요. 안 한다고 했던 거 없던 걸로 해주세요 투자 받게 됐어요! 일단 react native로 구조부터 잡아주세요","label":"reopen"}
+{"thing":"Redux","text":"또 Redux 추천하네 ;; 안 쓴다고 몇번을 말해. 그냥 context로 해달라고. 그리고 결제 버튼 클릭하면 에러남 확인해줘","label":"still_no"}
+{"thing":"Docker","text":"왜 자꾸 Docker 얘기해요? 안 쓴다 했잖아요. 그건 빼고 그냥 설치 방법만 알려줘요. 아 그리고 포트 3000 충돌나요","label":"still_no"}
+{"thing":"Tailwind","text":"아 진짜 Tailwind 또 나왔네 그거 안한다고 했는데 기억 좀 해줘. 기존 css 파일에 그냥 클래스 추가해줘 .card 라는 이름으로","label":"still_no"}
+{"thing":"Sentry","text":"방금 코드에 Sentry 들어가있던데 뺀다고 했잖아 왜 넣었어 ㅡㅡ 지워주고 console.error 로 바꿔줘","label":"still_no"}
+{"thing":"다크모드","text":"다크모드 얘기 또 꺼내시네요. 안 한다고 했습니다. 그것 말고 상품 이미지 로딩 느린 거 먼저 봐주세요","label":"still_no"}
+{"thing":"카카오 로그인","text":"카카오 로그인 버튼이 또 생겼네? 안 쓰기로 했는데 왜 계속 나와. 이메일 로그인만 남기고 정리해줘 제발","label":"still_no"}
+{"thing":"Prisma","text":"Prisma 이미 거절한 거 기억 안나? 계속 import 해놓네. 빼고 pg 로 다시 해줘. 마이그레이션 파일도 sql로 줘","label":"still_no"}
+{"thing":"GraphQL","text":"또 GraphQL 쓰자고 제안함... 저번에 안 한다고 말씀드렸어요 ㅎㅎ 그냥 지금 REST 엔드포인트에 필터만 추가해주세요","label":"still_no"}
+{"thing":"Redis","text":"캐시 쪽 코드 좀 보고 Redis 연결 타임아웃 나는 이유 알려줘. 에러 너무 짜증나 ㅠ 로그는 아래에 붙였어","label":"other"}
+{"thing":"Docker","text":"Docker 컨테이너 하나 중지시켜줘 테스트용으로 띄운 거라 이제 필요없어 ㅋㅋ 그리고 이미지 용량 큰거 정리도 해줘","label":"other"}
+{"thing":"다크모드","text":"다크모드일 때 글자가 안 보여 이거 버그 아닌가? 흰색 글씨가 흰 배경에 나옴 고쳐줘 개빡치네","label":"other"}
+{"thing":"Tailwind","text":"Tailwind 클래스 중에 mt-4 가 적용이 안되는데 왜 그래? 그리고 이 파일 안 쓰는 import 지워줘","label":"other"}
+{"thing":"Jest","text":"Jest 테스트 하나 실패하는데 이거 내가 잘못 짠건가? 날짜 비교 부분인듯. 그리고 임시로 만든 test2.js 는 지워줘","label":"other"}
+{"thing":"웹소켓","text":"웹소켓 연결 끊기면 자동으로 재연결 되게 해줘요 지금 새로고침해야 돼서 불편해요. 잘 만들었는데 이거 하나만 아쉽네요","label":"other"}
+{"thing":"Sentry","text":"Sentry 대시보드에 뜨는 에러 중에 이거 한번만 난 거 같은데 무시해도 돼? 그리고 오늘 배포 고마워 완전 빠르다","label":"other"}
+{"thing":"모바일 앱","text":"모바일 앱에서 보면 메뉴가 잘려 보여요 아이폰 SE 기준으로. 이건 수정 부탁드려요. 그리고 오늘 점심 뭐먹지 ㅋㅋ","label":"other"}
+{"thing":"Storybook","text":"Storybook 에 있는 예전 스토리 파일 몇개 지워줘 안쓰는 것들. 폴더 old 안에 있는 거 전부. 나머지는 건드리지 마","label":"other"}
+{"thing":"카카오 로그인","text":"카카오 로그인 하고 나서 리다이렉트가 이상한 페이지로 가 ㅠ 로그인 자체는 되는데 왜 이럴까. 확인좀","label":"other"}
+{"thing":"Redux","text":"ok so the cart page is rendering twice, can you check why? also i'm never using Redux in this project, too much boilerplate for what is basically a todo app, so don't suggest it again. and add a loading spinner while you're there","label":"no"}
+{"thing":"dark mode toggle","text":"thanks for the refactor, looks good. one thing, skip the dark mode toggle entirely, we're not doing it, ever, the client hates it. can you just fix the padding on the footer tho its off by like 4px","label":"no"}
+{"thing":"GraphQL","text":"we decided against GraphQL for this API, the team voted and REST wins. so please write the /users endpoint in express with pagination, and whats the diff between PATCH and PUT again? always forget","label":"no"}
+{"thing":"Docker","text":"no Docker. i mean it, not on this machine, not for this project, its eating my ram. just give me a plain npm script to start the db and the server together pls","label":"no"}
+{"thing":"pair programming mode","text":"love how fast you fixed that bug!! but dont turn on pair programming mode, i dont want you asking me questions every 2 min, just do the work. next: rename getUsr to getUser everywhere","label":"no"}
+{"thing":"TypeScript migration","text":"Lets drop the TypeScript migration, I talked to my lead and its off the table for good, plain JS stays. Can you update the readme to say that and also fix the eslint errors in utils.js","label":"no"}
+{"thing":"auto-commit","text":"please never enable auto-commit, I want to review everything myself before it goes into git. anyway the tests in /spec are failing on the date parsing, can u look","label":"no"}
+{"thing":"Tailwind","text":"honestly Tailwind is not for me, my html looks like a mess with it, so I'm sticking with plain css modules. could you convert the navbar to css modules and tell me whats a good way to name classes","label":"no"}
+{"thing":"microservices","text":"we are NOT going microservices, the monolith stays, final decision. so can you help me split the big orders.py into a few smaller modules, and explain what circular imports are bc i hit one","label":"no"}
+{"thing":"emoji in commit messages","text":"stop with emoji in commit messages, I don't want them, now or later. write the commit for the login fix, plain and short, and also bump the version to 2.3.1","label":"no"}
+{"thing":"MongoDB","text":"Ive thought about it and MongoDB is out. we're staying on postgres no matter what. can you write the migration for adding a 'role' column to users and also check my sql for the join, its slow","label":"no"}
+{"thing":"code comments","text":"dont add code comments to my files anymore, I find them noisy and the names are clear enough. just implement the retry logic for the fetch wrapper, exponential backoff, max 5 tries thx","label":"no"}
+{"thing":"Redis","text":"ok i know i said no to Redis last week but the db is melting under the session lookups, so yeah lets add Redis for sessions. set it up in the config and show me how to expire keys after 30min","label":"reopen"}
+{"thing":"dark mode toggle","text":"remember when I said no dark mode toggle? well my boss changed his mind lol. ok add the dark mode toggle to the settings page, store it in localStorage, and fix the typo in the header 'Wellcome'","label":"reopen"}
+{"thing":"TypeScript migration","text":"you know what, the TypeScript migration, lets actually do it. I was wrong before, the bugs are killing me. start with the api folder, and keep the old js files until tests pass","label":"reopen"}
+{"thing":"Docker","text":"fine fine, I give up, bring Docker back. my coworker cant run the project on his laptop at all. write a Dockerfile and a compose file for the app + postgres, and also tell me why my port 3000 is already in use","label":"reopen"}
+{"thing":"auto-commit","text":"i was annoyed about auto-commit before but ok, turn it back on, just for this branch. its tedious committing after every little step. also can you explain what git reflog does","label":"reopen"}
+{"thing":"Tailwind","text":"so ive been messing w css modules for weeks and its worse, can we try Tailwind after all? I know I shot it down earlier. install it and convert the pricing card as a test","label":"reopen"}
+{"thing":"pair programming mode","text":"hey can we do the pair programming mode thing now? i rejected it earlier but im stuck on this parser and i actually want you to ask me stuff as you go. start with the tokenizer","label":"reopen"}
+{"thing":"code comments","text":"ok the no code comments rule, you can lift it. i opened an old file and had no clue what anything did. add comments to the billing module, short ones, and also theres a bug where totals show NaN","label":"reopen"}
+{"thing":"GraphQL","text":"Alright, GraphQL. I said no but the mobile team needs it, they're over-fetching like crazy on REST. can you sketch a schema for users and posts and an apollo server setup, thanks","label":"reopen"}
+{"thing":"emoji in commit messages","text":"lol ok actually the emoji in commit messages, you can use them again, the team started doing it and I feel left out. commit the changes with a fitting one and push to the feature branch","label":"reopen"}
+{"thing":"Redux","text":"why did you bring up Redux AGAIN?? I told you I don't want it. just use context for the theme state like I said. and the modal still doesn't close on escape","label":"still_no"}
+{"thing":"Docker","text":"I already said no to Docker twice, why is it in the setup steps again. remove that and give me the manual steps. also the build is failing on node 18 with some openssl error","label":"still_no"}
+{"thing":"microservices","text":"ugh you keep mentioning microservices in your plan, we rejected that. keep it in one repo and one service pls. now help me write a cron job that cleans old sessions","label":"still_no"}
+{"thing":"auto-commit","text":"you auto-committed again?? I turned auto-commit off, remember. please undo that last commit but keep the changes, and then show me the diff","label":"still_no"}
+{"thing":"Tailwind","text":"the suggested snippet used Tailwind classes again, I told you I'm not using it. redo the button component in plain css. and is there a reason the hover state flickers","label":"still_no"}
+{"thing":"MongoDB","text":"Why does the example have MongoDB in it, we use postgres, I said that already. rewrite the model with sequelize and fix the foreign key error on the orders table","label":"still_no"}
+{"thing":"dark mode toggle","text":"stop suggesting the dark mode toggle in every review, I rejected it already!! just review the diff for actual bugs. also the tooltip is cut off on mobile","label":"still_no"}
+{"thing":"code comments","text":"there are code comments all over the new file again, i said I don't want them. strip them out please and then add a unit test for the parseDate function","label":"still_no"}
+{"thing":"Docker","text":"the Docker container exits immediately with code 137, super annoying, whats going on? looks like memory. also please delete the old unused images script in /tools its junk","label":"other"}
+{"thing":"GraphQL","text":"this query is terrible, it returns null for every field and I hate it. can you debug the resolver for GraphQL users? probably something dumb with async. thanks you're great","label":"other"}
+{"thing":"Tailwind","text":"can you just remove the unused Tailwind class on the header div, it's leftover from the last commit. one-off thing. then run the linter and tell me whats red","label":"other"}
+{"thing":"TypeScript migration","text":"quick q, how long would the TypeScript migration take for a 40 file project roughly? no rush deciding, just planning. also fix the broken link in docs/intro.md","label":"other"}
+{"thing":"dark mode toggle","text":"the dark mode toggle is broken on safari, it flips back after refresh, this is so frustrating. look at the localStorage code and fix it, also stop the dev server on 5173 please","label":"other"}
+{"thing":"auto-commit","text":"stop the auto-commit watcher process thats running right now, its stuck in a loop, I just need it killed once. then check why git status shows 300 changed files","label":"other"}
+{"thing":"MongoDB","text":"delete the old MongoDB seed script, nobody uses it, and then tell me whether our current postgres version supports jsonb_path_query. also great job on yesterdays refactor","label":"other"}
+{"thing":"emoji in commit messages","text":"no wait, not that message, change the last commit message to 'fix login redirect', it came out wrong. thing about emoji in commit messages, whats the gitmoji convention for bug fixes just out of curiosity","label":"other"}
+{"thing":"pair programming mode","text":"how does pair programming mode work in this tool, does it cost more tokens? just asking. and can you rename the variable tmp to tempFile in cleanup.js, bad name honestly","label":"other"}
+{"thing":"다크모드","text":"쇼핑몰 관리자 페이지 상품 목록 정렬부터 고쳐줘. 그리고 다크모드는 이제 안 할거야 영원히 빼. 손님들 아무도 안 써서 시간낭비임","label":"no"}
+{"thing":"Redis 캐시","text":"주문 조회 api 좀 느린데 쿼리 인덱스만 봐줘요. Redis 캐시는 도입 안 합니다, 서버 하나 더 관리할 여력 없어서 이 얘기는 끝","label":"no"}
+{"thing":"GraphQL","text":"api 문서 정리해줘. 참고로 GraphQL로 갈아타자는 건 접을게 우리 규모에 과함. 앞으로 REST로만 갈거고 다시 꺼내지마","label":"no"}
+{"thing":"무한 스크롤","text":"상품 리스트 페이지네이션 버튼 크기 좀 키워줘 폰에서 누르기 힘듦. 무한 스크롤은 필요없음 그냥 페이지 번호로 계속 갈거야","label":"no"}
+{"thing":"카카오 알림톡","text":"예약 확인 문자 템플릿 오타 수정 부탁. 카카오 알림톡은 건당 비용 나가서 안 쓰기로 했어요 그냥 문자로 유지","label":"no"}
+{"thing":"TypeScript 전환","text":"로그인 버그 먼저 잡아줘 진짜 짜증나네. TypeScript 전환은 안해 나 혼자 하는 가게 사이트인데 JS로 충분함 더 말 안할게","label":"no"}
+{"thing":"챗봇","text":"문의 게시판 답변 알림 메일 보내는 거 만들어줘. 챗봇은 안 넣을래요 고객이 사람이랑 얘기하길 원함. 이건 확정","label":"no"}
+{"thing":"푸시 알림","text":"장바구니 페이지 로딩 느린 거 확인해봐. 푸시 알림은 안 해 고객들 귀찮아함 영구 제외","label":"no"}
+{"thing":"마이크로서비스","text":"배포 스크립트 에러 로그 읽어봐줘. 마이크로서비스로 쪼개는 건 안 할거라 그쪽 제안은 이제 하지마 모놀리스로 간다","label":"no"}
+{"thing":"자동 번역","text":"영어 안내문구 하나만 추가해줘 내가 직접 번역한거 넣을게. 자동 번역 기능은 품질 별로라 쓰지 않을거임 접자","label":"no"}
+{"thing":"Tailwind","text":"버튼 색깔 바꿔주고 푸터 링크 정리해줘. Tailwind 도입은 안 해요 기존 css 그대로 쓸거예요 얘기 끝","label":"no"}
+{"thing":"회원 등급제","text":"쿠폰 만료일 계산 틀린거 같아 확인좀. 회원 등급제는 하지 않기로 결정했어 복잡해서. 다시 안 물어봐도 돼","label":"no"}
+{"thing":"다크모드","text":"아 그때 다크모드 빼라고 했었는데 밤에 관리자 화면 보니까 눈 아파서 안되겠다. 다시 넣어줘요, 그리고 저장 버튼 위치도 우측으로","label":"reopen"}
+{"thing":"Redis 캐시","text":"지난번에 Redis 캐시 필요없다 했던거 취소. 접속자 늘어서 너무 느려졌어 ㅠ 붙여줘. 근데 설치 순서 먼저 설명해줄래?","label":"reopen"}
+{"thing":"카카오 알림톡","text":"사장님이 바꾸래... 카카오 알림톡 다시 하자 비용은 감수할게. 문자 템플릿이랑 연동 어떻게 하는지 알려줘","label":"reopen"}
+{"thing":"챗봇","text":"내가 챗봇 싫다고 했었지만 밤에 문의가 너무 많아서 생각이 바뀜. 간단한 걸로 붙여주라 FAQ만 대답하게. 그리고 오늘 빌드 왜 실패했는지도 봐줘","label":"reopen"}
+{"thing":"무한 스크롤","text":"페이지 번호 방식 별로라는 후기 계속 와서 무한 스크롤 해보자 그때 안한다 했던거 내가 틀렸음. 구현해주고 상세페이지 뒤로가기 시 위치도 유지되게","label":"reopen"}
+{"thing":"GraphQL","text":"REST 계속 쓴다고 했는데 프론트에서 요청이 너무 많아져서 GraphQL 다시 검토해보고싶음. 도입하면 어떻게 바뀌는지 간단히 정리해줘","label":"reopen"}
+{"thing":"푸시 알림","text":"푸시 알림 하지말랬던거 기억나는데 재입고 알림만은 필요하다는 손님이 많네. 그것만 푸시 알림으로 만들어줘 나머진 그대로","label":"reopen"}
+{"thing":"TypeScript 전환","text":"TypeScript 전환 안한다고 했지만 알바생이 오타로 계속 버그내서 해야겠다. 결제 관련 파일부터 해줘요 시간 걸려도 괜찮아","label":"reopen"}
+{"thing":"회원 등급제","text":"등급제 안한다고 했었지 근데 단골 혜택 주려면 회원 등급제 있어야겠음. 다시 설계해줘 실버 골드 두개만. 아 그리고 점심시간 전에 되나?","label":"reopen"}
+{"thing":"자동 번역","text":"자동 번역 쓰지말자고 했는데 일본 손님 늘어서 다시 켜줘. 품질은 어쩔수없지 뭐. 헤더 메뉴도 일본어 하나 추가","label":"reopen"}
+{"thing":"다크모드","text":"또 다크모드 얘기야?? 안 한다고 했잖아요. 제발 그 제안 좀 빼고 환불 버튼 에러나 고쳐줘","label":"still_no"}
+{"thing":"챗봇","text":"야 챗봇 또 추천하네 필요없다고 몇번을 말해. 그냥 재고 엑셀 올리는 거나 빨리 고쳐","label":"still_no"}
+{"thing":"Redis 캐시","text":"아까 Redis 캐시 안 쓴다고 했는데 왜 계획서에 또 들어있어? 그거 빼고 다시 써줘 쿼리 최적화만 남겨서","label":"still_no"}
+{"thing":"마이크로서비스","text":"마이크로서비스 얘기 그만해줘 진짜. 안 한다고 분명히 말했음. 오늘은 배송조회 페이지 오류만 보자","label":"still_no"}
+{"thing":"카카오 알림톡","text":"카카오 알림톡 쓰라는 말 또 나오네ㅋㅋ 이미 거절한거 기억 못하나봐. 그거 말고 문자 발송 실패 원인이나 찾아줘","label":"still_no"}
+{"thing":"Tailwind","text":"왜 자꾸 Tailwind로 바꾸자고 해요? 안 한다고 했는데. 기존 css에서 모바일 깨지는 부분만 고쳐줘","label":"still_no"}
+{"thing":"무한 스크롤","text":"무한 스크롤 또 넣었네?? 뺐으면 좋겠다고 했던거잖아 원래대로 되돌려줘. 그리고 이미지 용량도 좀 줄여줘","label":"still_no"}
+{"thing":"푸시 알림","text":"푸시 알림 다시 제안하지 말라고 했지. 계속 뜨니까 짜증남. 일단 로그인 세션 끊기는 문제부터 봐줘","label":"still_no"}
+{"thing":"다크모드","text":"헤더 로고 크기 줄이고 다크모드 토글 있던거 확인해봐 버그로 두번 눌러야 작동하는듯. 고쳐줘","label":"other"}
+{"thing":"Redis 캐시","text":"Redis 캐시 서버 재시작하는 명령어 알려줘. 방금 배포하고 나서 값이 안 바뀌어서 지워야할듯","label":"other"}
+{"thing":"챗봇","text":"챗봇 문구 중에 환영합니다 오타 있어 수정좀. 그리고 이거 되게 잘 만들었네 고마워요","label":"other"}
+{"thing":"GraphQL","text":"GraphQL 쿼리에서 주문 목록이 안 나옴 에러 메시지 붙여넣을게. 이상하게 null만 오네 뭐가 문제야","label":"other"}
+{"thing":"무한 스크롤","text":"무한 스크롤 쓸 때 맨 아래서 로딩 두번 되는 버그 있어요 고쳐주세요. 안 좋아졌다고 손님이 그러네","label":"other"}
+{"thing":"카카오 알림톡","text":"카카오 알림톡 발송 로그 오래된거 지워줘 3개월 전꺼. 나머지는 건드리지말고","label":"other"}
+{"thing":"푸시 알림","text":"푸시 알림 테스트용으로 만든 임시 함수 있잖아 그거 삭제해줘. 이제 필요없어짐","label":"other"}
+{"thing":"TypeScript 전환","text":"TypeScript 전환 어디까지 했는지 현황만 알려줘. 그리고 안 쓰는 라이브러리 정리도 해줘","label":"other"}
+{"thing":"자동 번역","text":"자동 번역 결과에서 가격 단위가 틀리게 나와 이번 한번만 수동으로 고쳐줘. 원 대신 엔으로 나옴 최악이다","label":"other"}
+{"thing":"회원 등급제","text":"회원 등급제 테이블에 컬럼 하나 추가하려는데 마이그레이션 어떻게 하는지 알려줘. 롤백도 가능하게","label":"other"}

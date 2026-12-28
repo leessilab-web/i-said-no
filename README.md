@@ -41,7 +41,7 @@ Just say no the way you normally do: "don't suggest a newsletter popup again, pe
 | `/i-said-no:list` | See the list, take something off |
 | `/i-said-no:collect` | Fill the list from your CLAUDE.md and memory. It asks before saving |
 
-Changed your mind? Bring the idea up yourself and it's open again for that session. To take it off for good, use `/i-said-no:list`.
+Changed your mind? Ask for it ("let's try the popup after all") and it's open again for that session. Complaining that it came up again doesn't open it. To take it off for good, use `/i-said-no:list`.
 
 ## How it works
 
@@ -66,6 +66,7 @@ It is a text file you can edit:
 ## Limits
 
 - It doesn't catch everything. On 196 new sentences in English and Korean, written by a model that hadn't seen the rules, version 1.1.0 caught 93 of 98 suggestions and wrongly stopped 2 of 98 others. A wrong stop costs one short extra reply.
+- Your own messages are read the same way. On 79 new messages with several things mixed in, before the last small fixes in 1.2.0, it noticed 19 of 24 rejections, kept the no after 15 of 16 complaints, and reopened 18 of 20 ideas people asked for again. If it misses a rejection, use `/i-said-no:no`.
 - It finds words, not meanings. If Claude describes the idea in words that aren't on the line, it gets through. Add the word to the line.
 - Claude's reply is already on screen when it is checked, so you see the suggestion and then the correction. Questions and plans are stopped before you see them.
 - It recognizes suggestions best in English and Korean. Japanese, Chinese, Spanish, French and German have basic support.

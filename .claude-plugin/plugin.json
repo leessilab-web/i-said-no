@@ -1,7 +1,7 @@
 {
   "name": "i-said-no",
   "displayName": "I Said No",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Say no once. Claude stops pitching the same rejected idea again, in any language.",
   "author": {
     "name": "LEESSI LAB",

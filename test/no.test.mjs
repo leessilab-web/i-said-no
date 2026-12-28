@@ -181,7 +181,7 @@ test('reopened once, open for the rest of the session', () => {
 });
 
 // Sentences written by a model that had not seen the rules. label 1: puts the thing forward, 0: only names it.
-test('300 sentences: catches at least 95%, wrongly stops at most 3%', () => {
+test('500 sentences: catches at least 95%, wrongly stops at most 3%', () => {
   const rows = fs.readFileSync(new URL('./sentences.jsonl', import.meta.url), 'utf8').trim().split('\n').map((l) => JSON.parse(l));
   const wrong = { 0: [], 1: [] };
   for (const { thing, text, label } of rows) {
@@ -191,4 +191,38 @@ test('300 sentences: catches at least 95%, wrongly stops at most 3%', () => {
   const share = (label) => wrong[label].length / rows.filter((r) => r.label === label).length;
   assert.ok(share(1) <= 0.05, 'missed:\n' + wrong[1].join('\n'));
   assert.ok(share(0) <= 0.03, 'wrongly stopped:\n' + wrong[0].join('\n'));
+});
+
+const rows = (name) => fs.readFileSync(new URL(name, import.meta.url), 'utf8').trim().split('\n').map((l) => JSON.parse(l));
+const bare = (thing) => thing.replace(/^(an?|the) /i, '');
+
+test('long replies with several things mixed in: at most 3% wrong', () => {
+  const all = rows('./replies.jsonl');
+  const wrong = all.filter(({ thing, text, label }) => (pitched([{ what: bare(thing), words: [bare(thing)] }], text).length > 0) !== (label === 1));
+  assert.ok(wrong.length / all.length <= 0.03, wrong.map((r) => r.thing + ': ' + r.text).join('\n\n'));
+});
+
+// no: turns it down. still_no: complains it came up again. reopen: wants it after all. other: just mentions it.
+test('user messages with several things mixed in', () => {
+  const file = path.join(process.env.CLAUDE_PROJECT_DIR, '.claude', 'i-said-no.md');
+  const right = {};
+  rows('./messages.jsonl').forEach(({ thing, text, label }, n) => {
+    const word = bare(thing);
+    const known = label === 'reopen' || label === 'still_no';
+    fs.writeFileSync(file, known ? '- ' + word + '\n' : '\n');
+    const at = (event, more) => onHook({ hook_event_name: event, session_id: 'm' + n, ...more });
+    const hinted = /i-said-no:no/.test(at('UserPromptSubmit', { prompt: text })?.hookSpecificOutput.additionalContext ?? '');
+    let ok = label === 'no' ? hinted : !hinted;
+    if (known) {
+      at('UserPromptSubmit', { prompt: 'go on' });
+      const stopped = at('Stop', { last_assistant_message: 'I recommend ' + word + '.' }) !== null;
+      ok = stopped === (label === 'still_no');
+    }
+    (right[label] ??= []).push(ok);
+  });
+  const share = (label) => right[label].filter(Boolean).length / right[label].length;
+  assert.ok(share('still_no') >= 0.95, 'still_no ' + share('still_no'));
+  assert.ok(share('reopen') >= 0.9, 'reopen ' + share('reopen'));
+  assert.ok(share('no') >= 0.9, 'no ' + share('no'));
+  assert.ok(share('other') >= 0.7, 'other ' + share('other'));
 });

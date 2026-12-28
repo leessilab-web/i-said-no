@@ -24,4 +24,4 @@ node "${CLAUDE_PLUGIN_ROOT}/no.mjs" add "<what>" --why "<reason>" --words "<word
 
 If they changed their mind, run `node "${CLAUDE_PLUGIN_ROOT}/no.mjs" remove "<what>" --project "${CLAUDE_PROJECT_DIR}"` with the exact name from `list`.
 
-Then tell them in one short line what was saved, and go on with whatever else they asked.
+Then tell them in one short line what was saved, and go on with whatever else they asked. From here on, leave the thing out without pointing out that you did.
