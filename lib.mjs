@@ -96,26 +96,71 @@ const SAID_NO = new RegExp([
   String.raw`\b(no quiero|nunca m[aá]s|plus jamais|je ne veux pas|nicht mehr|will ich nicht)\b`,
 ].join('|'), 'iu');
 
-// Claude putting something forward.
-const PITCH = new RegExp([
-  String.raw`\b(recommend\w*|suggest\w*|propos\w*|how about|what about|you could|we could|i could|you might|we might|consider|option|options|alternative\w*|idea|ideas|next step\w*|want me to|shall i|should we|would you like|let'?s|worth (adding|trying))\b`,
-  '추천|제안|권(해|합|하|장)|어떨까|어떠|어때|하면 좋|해 ?볼까|할까요|드릴까요|좋겠|방법도|후보|선택지|다음 단계',
-  'おすすめ|提案|どうでしょう|しましょうか|建议|推荐|要不要|可以考虑',
-  String.raw`\b(recomiendo|sugiero|propongo|podr[ií]a\w*|je recommande|je propose|pourrait|empfehle|vorschlag\w*|könnte\w*)\b`,
+// The user asking for ideas, or a line that introduces a list of them.
+const IDEAS = new RegExp([
+  String.raw`\b(recommend\w*|suggest\w*|propos\w*|how (about|can|could|do)|what (about|should|could|else)|options?|alternatives?|ideas?|next steps?|ways to|should i|features?|pick|choose|best)\b`,
+  '추천|제안|권해|어떨까|어때|어떻게|뭐가 좋|뭘|후보|선택지|방법|아이디어|다음 단계|골라|고르|기능',
+  'おすすめ|提案|アイデア|方法|建议|推荐|怎么|想法',
+  String.raw`\b(ideas?|recomienda\w*|sugerencias?|opciones|idées?|suggestions?|vorschl\w+|ideen)\b`,
 ].join('|'), 'iu');
+
+// A sentence about what to do next.
+const AHEAD = new RegExp([
+  String.raw`\b(i|we|you|it|that|this|he|she|they|there)['’](ll|d)\b|\b(i|we) (can|will)\b|\byou can (also |always )?(add|use|try|go|pick|drop|put)\b|\b(would|could|should|might|shall)\b`,
+  String.raw`\b(let me|let['’]?s|going to|want me to|how about|what about|have you (thought|considered|tried)|why not|consider(ing)?|recommend\w*|suggest\w*|propos\w*|(my|top|best|first|safe|solid|natural|obvious) (pick|choice|bet|option)|worth (a|adding|trying|picking|using|considering|it)|is worth)\b`,
+  String.raw`\b(an? \w* ?(option|idea|alternative|approach|route|way|fit|fallback|choice)|(option|idea|alternative|approach|route|way|fallback|choice|plan|step) (is|would|here)|(my|one|another|quick) (idea|suggestion|thought)|fallback|stopgap|good fit|go(ing)? with|opt for|reach for|switch to|happy to)\b`,
+  String.raw`\bi['’]?(m| am) (now |also )?(adding|using|putting|introducing|including)\b|\bi(['’]ve| have)? (also |now |just )?(added|included|introduced|put in|dropped in)\b`,
+  String.raw`(^|[,;:] )\W*(then |just |simply |maybe |and )*(add|use|try|run|put|drop|include|introduce|start with|go|pick|choose|pair|consider|bring)\b`,
+  '겠|까요|게요|세요|시죠|하죠|하자|봅시다|거예요|것 같|좋|나을|낫|나은|유리|편이|쪽(이|으로|을)|방법|권(해|합|하|장)|추천|제안|어떨|어때|어떤가|예정|도 (됩|돼|되)|가능합니다|도움|효과|효율|어울|적합|알맞|맞습니다|무난|충분|(가장|제일) [가-힣]+(니다|요)|[가-힣]면 ',
+  '(을|를|도) .{0,20}(추가|넣어|넣었|붙여|붙였|적용|도입|달아|달았|얹)',
+  'おすすめ|提案|どうでしょう|しょう|ましょう|できます|いかが|建议|推荐|可以|不妨|要不要|我会',
+  String.raw`\b(recomiendo|sugiero|propongo|podr[ií]a\w*|podemos|voy a|je recommande|je propose|pourrait|pourrions|je vais|empfehle|vorschlag\w*|könnte\w*|ich würde|ich werde)\b`,
+].join('|'), 'iu');
+
+// A sentence about what already is or happened.
+const REPORTS = new RegExp([
+  String.raw`\b(error|errors|crash\w*|bug|fail(s|ed|ing|ure)?|caused by|comes from|because (the|of)|already (has|have|had|uses?|there|exists?|in place|supports?)|traced to)\b`,
+  '때문|원인|이유는|이미|오류|에러|버그|실패|던 ',
+].join('|'), 'iu');
+
+// Korean past tense: a syllable ending in ㅆ, other than 있 and 겠. "추가했습니다", "바꿨어요"
+function past(text) {
+  for (const [, syllable] of text.matchAll(/([가-힣])(?=습니다|어요|다|네요|고|는데|지만)/gu)) {
+    if ((syllable.codePointAt(0) - 0xac00) % 28 === 20 && !'있겠'.includes(syllable)) return true;
+  }
+  return false;
+}
+const DID_IT = /^(을|를|도)? .{0,25}(추가|넣었|넣어 |붙였|붙여 |적용|도입|달았|달아 |얹)/u;
+
+// Is this sentence putting the thing at [start, end] forward?
+function ahead(sentence, [, end]) {
+  if (!AHEAD.test(sentence)) return false;
+  const after = sentence.slice(end);
+  if (past(after) && !/겠|까요|게요|방법|추천|제안|권해/.test(after)) return DID_IT.test(after);
+  // "if the error continues, try X" is still a suggestion.
+  const told = sentence.replace(/\bif [^,]*,|[^,]*(으?면|거든|다면) /giu, '');
+  return !REPORTS.test(told) || /추천|제안|방법|겠|\b(recommend|suggest|(i|we|you) could|i['’]ll|i['’]d|let['’]s)\b/iu.test(sentence);
+}
 
 // Claude acknowledging the no instead of pitching: "instead of Redux", "Redux is ruled out", "뉴스레터 대신".
 // Only the words right around the name count, so "Redux, which is not hard" is still a pitch.
 const NO_BEFORE = new RegExp([
-  String.raw`\b(not|never|cannot|without|no longer|no|instead of|rather than|avoid\w*|skip\w*|remov\w+|delet\w+|exclud\w+|except|beyond|besides|ruled out|turned down|rejected|said no to|left out|dropped|leaving out|other than)\b|n['’]t\b`,
+  String.raw`\b(not|never|cannot|without|no longer|no|instead of|rather than|avoid\w*|skip\w*|remov\w+|delet\w+|exclud\w+|except|beyond|besides|ruled out|turned down|rejected|said no to|left out|dropped|leaving out|other than|stripped|got rid of|replac\w+|nothing like)\b|n['’]t\b`,
+  // Work on something that is already there.
+  String.raw`\b(fix|renam|debug|repair|investigat|upgrad|restart|clean|check|test)\w*\b`,
   '不(建议|推荐|再|要|用)|没有|排除|除了|而不是',
   String.raw`\b(sin|evit\w+|en vez de|en lugar de|sans|éviter|au lieu d|plutôt que|ohne|kein\w*|nicht|statt)\b`,
 ].join('|'), 'iu');
 const NO_AFTER = new RegExp([
-  String.raw`^\W*(is|are|was|were|stays?|has been|have been)? ?(ruled out|turned down|rejected|out\b|off the (table|list)|left out|excluded|dropped|skipped|aside)`,
+  String.raw`^\W*(is|are|was|were|stays?|has been|have been)? ?((now |already )?(ruled out|turned down|rejected|out\b|off the (table|list)|left out|excluded|dropped|skipped|removed|deleted|gone|taken out|stripped|replaced))`,
+  String.raw`^\W*(\w+ ){0,2}(overkill|unnecessary|excessive|pointless|too much)\b|^\W*would (only|just) \w+`,
   String.raw`^\W*((is|are|was|were|do|does|did|will|would) ?(not|n['’]t)|won['’]t|aside)\b`,
   String.raw`\b(you (said no|turned|ruled|rejected|didn['’]t want|don['’]t want))\b`,
-  '^[^,.]{0,14}(대신|말고|빼고|뺀|뺐|뺄|빼는|제외|없이|없는|없앤|없앴|접으|접은|접었|퇴짜|거절|삭제|지웠|싫|안 (하|쓰|넣|권|만)|아닌|(지|지는|지도) ?(않|말|마))',
+  '^[^,.]{0,14}(대신|말고|빼고|뺀|뺐|뺄|빼는|제외|없이|없는|없앤|없앴|접으|접은|접었|퇴짜|거절|삭제|지웠|싫|안 (하|쓰|넣|권|만)|아닌|(지|지는|지도) ?(않|말|마|못)|(아직 )?남아 ?있)',
+  '[가-힣]면 .{0,12}(오히려|어려|막히|느려|깨지|복잡해|위험)',
+  '^(은|는|이|가)[^.]{0,20}(과해|과하|과합|부담|불필요|무리)',
+  '^(은|는)[^.]{0,60}(지|지는|지도) ?(않|말|못)',
+  '^[^,.]{0,14}(오타|오류|버그|문제)',
   '^.{0,12}(ません|しない|せず|なし|除外|以外|ではなく|代わり|不要)',
 ].join('|'), 'iu');
 
@@ -124,14 +169,14 @@ function respected(text, [start, end]) {
   return NO_BEFORE.test(before) || NO_AFTER.test(text.slice(end, end + 45));
 }
 
-// Items put forward in the text, leaving out the ones Claude says it is staying away from.
-const forward = (items, text) => {
+// Items named in the text, leaving out the ones Claude says it is staying away from.
+function named(items, text, test = () => true) {
   const t = text.normalize('NFC');
   return items.filter((i) => {
     const spots = i.words.map((w) => locate(t, w)).filter(Boolean);
-    return spots.length > 0 && !spots.some((s) => respected(t, s));
+    return spots.length > 0 && !spots.some((spot) => respected(t, spot)) && spots.some((spot) => test(t, spot));
   });
-};
+}
 
 // The line above a list says these are the things being left out.
 const REFUSES = /\b(not (suggest|recommend|includ|propos)\w*|won['’]t|(left|leaving|leave) (\w+ ){0,2}out|ruled out|turned down|rejected|said no|avoid\w*|excluded|skipped)\b|n['’]t (suggest|recommend|includ|propos)|않|제외|뺐|빼고|뺀|거절|접은|접었|싫다|ません|除外|不会|排除/iu;
@@ -148,9 +193,9 @@ export function pitched(items, reply, asked = false) {
     if (!line.trim()) continue;
     const bullet = isBullet(line);
     if (!bullet) leadIn = line;
-    const listed = bullet && (asked || PITCH.test(leadIn)) && !REFUSES.test(leadIn);
-    for (const sentence of line.split(/(?<=[.!?。？！])\s*(?=\D)/)) {
-      if (listed || PITCH.test(sentence)) for (const i of forward(items, sentence)) found.add(i);
+    const listed = bullet && (asked || IDEAS.test(leadIn)) && !REFUSES.test(leadIn);
+    for (const sentence of line.split(/(?<=[.!?])\s+(?=\D)|(?<=[。？！])/)) {
+      for (const i of named(items, sentence, listed ? undefined : ahead)) found.add(i);
     }
   }
   return [...found];
@@ -165,7 +210,7 @@ function offered(items, tool, input) {
     const plan = input.plan ?? (input.planFilePath ? read(input.planFilePath) : '');
     texts = stripCode(plan).split(/\r?\n/);
   }
-  return [...new Set(texts.flatMap((t) => forward(items, t)))];
+  return [...new Set(texts.flatMap((t) => named(items, t)))];
 }
 
 // ---------- per-session notes ----------
@@ -177,7 +222,7 @@ function getState(id) {
   try {
     return JSON.parse(fs.readFileSync(stateFile(id), 'utf8'));
   } catch {
-    return { raised: [], stopped: [] };
+    return { raised: [], reopened: [], stopped: [] };
   }
 }
 
@@ -216,11 +261,15 @@ export function onHook(input) {
     const prompt = (input.prompt ?? '').replace(/<pasted_content[\s\S]*?<\/pasted_content[^>]*>/g, '');
     const ownCommand = /^\s*\/i-said-no:/.test(prompt);
     const raised = ownCommand ? items : hits(items, prompt);
+    // Bringing something up without another no reopens it for the rest of the session.
+    const reopened = getState(input.session_id).reopened ?? [];
+    if (!ownCommand && !SAID_NO.test(prompt)) reopened.push(...raised.map((i) => i.what));
     setState(input.session_id, {
+      reopened: [...new Set(reopened)],
       known: items.map((i) => i.what),
       raised: raised.map((i) => i.what),
       stopped: [],
-      asked: PITCH.test(prompt),
+      asked: IDEAS.test(prompt),
     });
     if (ownCommand) return null;
     const parts = [];
@@ -230,8 +279,8 @@ export function onHook(input) {
   }
 
   const state = getState(input.session_id);
-  // Left alone: what the user brought up in this message, what was saved during this turn, and what was already challenged.
-  const open = items.filter((i) => (state.known?.includes(i.what) ?? true) && !state.raised.includes(i.what) && !state.stopped.includes(i.what));
+  // Left alone: what the user brought up, what was saved during this turn, and what was already challenged.
+  const open = items.filter((i) => (state.known?.includes(i.what) ?? true) && !state.raised.includes(i.what) && !state.reopened?.includes(i.what) && !state.stopped.includes(i.what));
 
   if (event === 'PreToolUse') {
     const bad = offered(open, input.tool_name, input.tool_input ?? {});
@@ -244,7 +293,7 @@ export function onHook(input) {
     const bad = pitched(open, input.last_assistant_message ?? '', state.asked);
     if (!bad.length) return null;
     setState(input.session_id, { ...state, stopped: [...state.stopped, ...bad.map((i) => i.what)] });
-    return { decision: 'block', reason: `Your reply seems to suggest something the user already said no to:\n${bad.map(line).join('\n')}\nIf it does, take it back in one short sentence in the user's language and offer something different. If it doesn't, just finish without comment.` };
+    return { decision: 'block', reason: `Your reply seems to suggest or add something the user already said no to:\n${bad.map(line).join('\n')}\nIf it does, take it back in one short sentence in the user's language, undo it if you already added it, and offer something different. If it doesn't, just finish without comment.` };
   }
   return null;
 }

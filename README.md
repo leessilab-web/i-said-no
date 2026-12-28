@@ -41,7 +41,7 @@ Just say no the way you normally do: "don't suggest a newsletter popup again, pe
 | `/i-said-no:list` | See the list, take something off |
 | `/i-said-no:collect` | Fill the list from your CLAUDE.md and memory. It asks before saving |
 
-Changed your mind? Bring the idea up yourself and Claude goes with what you say now.
+Changed your mind? Bring the idea up yourself and it's open again for that session. To take it off for good, use `/i-said-no:list`.
 
 ## How it works
 
@@ -50,7 +50,7 @@ Changed your mind? Bring the idea up yourself and Claude goes with what you say 
 | A session starts | Claude gets the names on the list, up to 60 |
 | You send a message | If it mentions something on the list, Claude also gets your reason. If it sounds like a no, Claude is told to save it |
 | Claude asks you to choose, or shows a plan | If it includes something on the list, it is sent back before you see it |
-| Claude finishes a reply | If it suggests something on the list, Claude is asked to take it back |
+| Claude finishes a reply | If it suggests or adds something on the list, Claude is asked to take it back |
 
 Each item is challenged at most once per message, so Claude can't get stuck.
 
@@ -65,10 +65,11 @@ It is a text file you can edit:
 
 ## Limits
 
+- It doesn't catch everything. On 99 new sentences in English and Korean, written by a model that hadn't seen the rules, it caught 43 of 50 suggestions and wrongly stopped 2 of 49 others. A wrong stop costs one short extra reply.
 - It finds words, not meanings. If Claude describes the idea in words that aren't on the line, it gets through. Add the word to the line.
 - Claude's reply is already on screen when it is checked, so you see the suggestion and then the correction. Questions and plans are stopped before you see them.
 - It recognizes suggestions best in English and Korean. Japanese, Chinese, Spanish, French and German have basic support.
-- It checks suggestions, not code edits.
+- It reads what Claude says, not the code it writes.
 
 ## Uninstall
 

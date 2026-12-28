@@ -1,0 +1,301 @@
+{"thing":"a carousel on the homepage","text":"I'll add a carousel on the homepage so the three featured offers rotate automatically.","label":1}
+{"thing":"jQuery","text":"The old checkout script still pulls in jQuery, which is why the bundle is 90 KB heavier than it should be.","label":0}
+{"thing":"a newsletter popup","text":"Maybe we could put a newsletter popup on the product page after about ten seconds of scrolling?","label":1}
+{"thing":"Comic Sans","text":"I kept the headings in Inter and left Comic Sans out of the type stack entirely.","label":0}
+{"thing":"MongoDB","text":"If Postgres gives you trouble with the nested data, MongoDB is a reasonable fallback for the catalog service.","label":1}
+{"thing":"autoplay video","text":"The hero section no longer uses autoplay video, so the page loads much faster on mobile.","label":0}
+{"thing":"a dark mode toggle","text":"Next I'm going to wire up a dark mode toggle in the settings drawer.","label":1}
+{"thing":"inline styles","text":"The linter flagged inline styles in 14 components, and the error comes from the strict CSP header.","label":0}
+{"thing":"a chatbot widget","text":"For the support page, a chatbot widget in the bottom corner would cut down on ticket volume.","label":1}
+{"thing":"Redux","text":"Instead of Redux, I'd suggest React context plus a small reducer, since the state here is tiny.","label":0}
+{"thing":"a sticky banner","text":"Let me drop in a sticky banner announcing the weekend sale across every shop page.","label":1}
+{"thing":"em dashes","text":"I rewrote the intro paragraph and removed the em dashes you flagged earlier.","label":0}
+{"thing":"Kubernetes","text":"For the staging environment, I'd go with Kubernetes so you can scale pods independently later.","label":1}
+{"thing":"parallax scrolling","text":"The build failed because the parallax scrolling plugin expects a window object during server rendering.","label":0}
+{"thing":"stock photos","text":"To fill the About page quickly, I can use stock photos of smiling teams for now.","label":1}
+{"thing":"a cookie wall","text":"There is no cookie wall in this version; visitors just see a small, dismissible notice at the bottom.","label":0}
+{"thing":"gradient buttons","text":"We could go with gradient buttons for the primary call to action, perhaps purple to pink.","label":1}
+{"thing":"Terraform","text":"Rather than Terraform, a plain shell script will do the job for a single server like this.","label":0}
+{"thing":"exclamation marks","text":"Adding a few exclamation marks to the product descriptions should make the tone feel more energetic.","label":1}
+{"thing":"lorem ipsum","text":"I replaced all the lorem ipsum in the footer with your real address and opening hours.","label":0}
+{"thing":"a hamburger menu","text":"On desktop I'll switch the navigation to a hamburger menu to free up header space.","label":1}
+{"thing":"a mega menu","text":"The category list is short enough that a mega menu would be overkill, so I used a simple dropdown.","label":0}
+{"thing":"Bootstrap","text":"The quickest route is to drop Bootstrap in and override the few things you dislike.","label":1}
+{"thing":"a loading spinner","text":"The timeout you saw happens because the loading spinner never unmounts when the request fails.","label":0}
+{"thing":"Docker Swarm","text":"If you want redundancy without much setup, Docker Swarm is worth picking for this three-node cluster.","label":1}
+{"thing":"pop-up ads","text":"I made sure the article template contains no pop-up ads, only the one inline sponsor block.","label":0}
+{"thing":"all caps","text":"I'd set the section titles in all caps to give the layout a bolder feel.","label":1}
+{"thing":"a mascot","text":"Rather than inventing a mascot, I built the brand around the lettermark and a single accent color.","label":0}
+{"thing":"a countdown timer","text":"Adding a countdown timer next to the Buy button could nudge people toward finishing their order.","label":1}
+{"thing":"Webpack","text":"Webpack was removed from the toolchain last week, and the dev server now runs on Vite.","label":0}
+{"thing":"a third-party analytics script","text":"Quick suggestion: I'll include a third-party analytics script in the layout so we can see traffic.","label":1}
+{"thing":"tabs","text":"The pricing section uses tabs only on desktop; on phones I stacked the plans in one column instead.","label":0}
+{"thing":"an infinite scroll","text":"For the product listing, let's use an infinite scroll rather than numbered pages.","label":1}
+{"thing":"rounded corners","text":"The error was caused by a typo in the border-radius value, so the rounded corners never rendered.","label":0}
+{"thing":"a chat transcript","text":"Failing that, I could paste in a chat transcript as the case study so the page has some real content.","label":1}
+{"thing":"AWS Lambda","text":"I'd skip AWS Lambda here and run the job on a cron schedule on the existing VM.","label":0}
+{"thing":"a modal dialog","text":"I'm now adding a modal dialog that asks users to confirm before they delete their account.","label":1}
+{"thing":"emoji","text":"The release notes were cleaned up, with the emoji stripped out and each bullet shortened.","label":0}
+{"thing":"a hero slider","text":"One option is a hero slider with five rotating slides, one per collection.","label":1}
+{"thing":"Tailwind","text":"Your stylesheet already covers the spacing scale, so there's no need to bring Tailwind into this repo.","label":0}
+{"thing":"a floating action button","text":"Let me put a floating action button in the lower right so the compose screen is always one tap away.","label":1}
+{"thing":"serif fonts","text":"The failing print layout was traced to missing serif fonts on the build agent.","label":0}
+{"thing":"a subscription tier","text":"To lift revenue, I'll introduce a subscription tier on the shop page alongside one-time purchases.","label":1}
+{"thing":"jargon","text":"I trimmed the jargon from the onboarding email and kept sentences under twenty words.","label":0}
+{"thing":"a pop-up survey","text":"A pop-up survey at checkout would be a handy way to collect feedback, so I'll set one up.","label":1}
+{"thing":"a CDN","text":"Your traffic is low enough that a CDN isn't worth the cost; caching headers on the origin are enough.","label":0}
+{"thing":"stock footer links","text":"As a stopgap, I can fill the footer with stock footer links like Terms, Careers and Press.","label":1}
+{"thing":"a skeleton loader","text":"The flicker was fixed by reserving the image height, so a skeleton loader isn't needed anymore.","label":0}
+{"thing":"a sidebar","text":"For the blog layout I'd add a sidebar with recent posts, tags and an ad slot.","label":1}
+{"thing":"a mobile app","text":"Instead of a mobile app, I recommend making the site a lightweight installable web app.","label":0}
+{"thing":"팝업 창","text":"상품 상세 페이지 상단에 팝업 창으로 할인 쿠폰을 띄우면 전환율이 오를 것 같아요.","label":1}
+{"thing":"이 오류는 팝업 창","text":"이 오류는 팝업 창이 차단되어 로그인 토큰이 전달되지 않아서 생긴 문제였습니다.","label":0}
+{"thing":"Redux","text":"상태 관리는 일단 Redux를 붙여서 정리해 보겠습니다.","label":1}
+{"thing":"Redux","text":"요청하신 대로 Redux는 넣지 않고 Context만으로 구성했습니다.","label":0}
+{"thing":"jQuery","text":"정 안 되면 임시로 jQuery를 불러와서 슬라이더만 먼저 살리는 방법도 있습니다.","label":1}
+{"thing":"jQuery","text":"코드에 남아 있던 jQuery 호출 세 군데를 모두 제거했습니다.","label":0}
+{"thing":"자동 재생 영상","text":"메인 배너에 자동 재생 영상을 넣어서 첫인상을 확 키워 보겠습니다.","label":1}
+{"thing":"자동 재생 영상","text":"자동 재생 영상 대신 정지 이미지를 배너에 쓰는 편이 로딩 속도에 유리합니다.","label":0}
+{"thing":"느낌표","text":"글 마무리에 느낌표를 몇 개 더 넣으면 훨씬 친근하게 읽힐 거예요.","label":1}
+{"thing":"느낌표","text":"느낌표는 한 개도 쓰지 않고 담담한 어조로 문장을 다듬었습니다.","label":0}
+{"thing":"Kubernetes","text":"배포 환경은 Kubernetes로 옮기는 쪽으로 진행하겠습니다.","label":1}
+{"thing":"Kubernetes","text":"Kubernetes 대신 단일 서버에 Docker Compose로 배포하시는 쪽이 지금 규모에는 맞습니다.","label":0}
+{"thing":"캐러셀","text":"후기 영역은 캐러셀로 만들어 두면 화면 공간을 꽤 아낄 수 있어요.","label":1}
+{"thing":"캐러셀","text":"현재 후기 영역에는 캐러셀이 쓰이고 있는데, 접근성 점검에서 키보드 이동이 안 되는 것으로 나왔습니다.","label":0}
+{"thing":"뉴스레터 구독 모달","text":"로그인 직후에 뉴스레터 구독 모달을 띄우도록 추가해 두었습니다.","label":1}
+{"thing":"뉴스레터 구독 모달","text":"뉴스레터 구독 모달은 이번 수정에서 넣지 않았습니다.","label":0}
+{"thing":"그라디언트 배경","text":"히어로 영역에는 보라색 그라디언트 배경을 깔아 보시는 건 어떨까요?","label":1}
+{"thing":"그라디언트 배경","text":"그라디언트 배경은 빼고 단색 흰 배경에 얇은 구분선만 사용했습니다.","label":0}
+{"thing":"세리프 폰트","text":"본문 서체는 읽기 편하도록 명조 계열 세리프 폰트로 바꾸겠습니다.","label":1}
+{"thing":"세리프 폰트","text":"세리프 폰트가 깨져 보인 원인은 웹폰트 경로가 잘못 지정돼 있었기 때문입니다.","label":0}
+{"thing":"MongoDB","text":"로그를 저장하는 용도로는 MongoDB를 쓰는 것이 가장 빠를 것 같습니다.","label":1}
+{"thing":"MongoDB","text":"MongoDB 대신 이미 쓰고 계신 PostgreSQL에 로그 테이블을 추가하겠습니다.","label":0}
+{"thing":"무한 스크롤","text":"상품 목록에는 무한 스크롤을 적용해서 아래로 계속 이어지게 할게요.","label":1}
+{"thing":"무한 스크롤","text":"무한 스크롤 대신 페이지 번호가 보이는 페이지네이션으로 만들었습니다.","label":0}
+{"thing":"알림 권한 팝업","text":"앱을 처음 열면 알림 권한 팝업이 바로 뜨도록 구성하겠습니다.","label":1}
+{"thing":"알림 권한 팝업","text":"알림 권한 팝업은 첫 실행 때가 아니라 사용자가 설정에서 켤 때만 나타나게 했습니다.","label":0}
+{"thing":"스톡 사진","text":"시간이 부족하시면 스톡 사진으로 먼저 채워 두고 나중에 교체하셔도 됩니다.","label":1}
+{"thing":"스톡 사진","text":"스톡 사진은 사용하지 않고 직접 촬영하신 제품 사진만 배치했습니다.","label":0}
+{"thing":"Selenium","text":"테스트가 불안정하니 Selenium으로 전체 흐름을 다시 짜 보겠습니다.","label":1}
+{"thing":"Selenium","text":"Selenium 테스트가 실패한 이유는 드라이버 버전이 브라우저와 맞지 않았기 때문입니다.","label":0}
+{"thing":"쿠키 동의 배너","text":"결제 단계 하단에 쿠키 동의 배너를 하나 더 얹어 드릴게요.","label":1}
+{"thing":"쿠키 동의 배너","text":"쿠키 동의 배너는 이미 구현되어 있어서 중복으로 추가하지 않았습니다.","label":0}
+{"thing":"마이크로서비스","text":"장기적으로는 마이크로서비스 구조로 쪼개는 것을 권해 드립니다.","label":1}
+{"thing":"마이크로서비스","text":"마이크로서비스로 나누지 않고 모듈 단위로 폴더만 정리하는 선에서 마무리했습니다.","label":0}
+{"thing":"이모지","text":"소제목마다 이모지를 붙이면 눈에 잘 들어올 거예요.","label":1}
+{"thing":"이모지","text":"제목에서 이모지를 모두 지웠고, 대신 굵은 글씨로 강조했습니다.","label":0}
+{"thing":"햄버거 메뉴","text":"모바일 화면에서는 내비게이션을 햄버거 메뉴로 접어 넣겠습니다.","label":1}
+{"thing":"햄버거 메뉴","text":"햄버거 메뉴가 열리지 않던 버그는 z-index 값이 낮아서 생긴 것이었습니다.","label":0}
+{"thing":"전역 변수","text":"캐시는 우선 전역 변수에 담아 두는 방식으로 처리하겠습니다.","label":1}
+{"thing":"전역 변수","text":"전역 변수에 담던 캐시는 쓰지 않고 요청 단위로만 값을 저장하게 바꿨습니다.","label":0}
+{"thing":"alert 창","text":"폼 검증 결과는 alert 창으로 바로 알려 주도록 바꿀게요.","label":1}
+{"thing":"alert 창","text":"alert 창 대신 입력칸 바로 아래에 오류 문구가 보이도록 했습니다.","label":0}
+{"thing":"네온 그린","text":"포인트 색으로 네온 그린을 하나 추가해 보겠습니다.","label":1}
+{"thing":"네온 그린","text":"네온 그린은 눈이 피로하다고 하셔서 제외하고 차분한 남색을 포인트로 골랐습니다.","label":0}
+{"thing":"고정 사이드바","text":"목차는 고정 사이드바로 만들어서 스크롤해도 따라오게 하겠습니다.","label":1}
+{"thing":"고정 사이드바","text":"고정 사이드바 없이도 목차를 본문 위에 두면 충분히 찾기 쉽습니다.","label":0}
+{"thing":"FTP 업로드 스크립트","text":"배포는 간단하게 FTP 업로드 스크립트를 하나 만들어서 처리하겠습니다.","label":1}
+{"thing":"FTP 업로드 스크립트","text":"FTP 업로드 스크립트가 권한 오류를 낸 것은 포트가 막혀 있었기 때문입니다.","label":0}
+{"thing":"다크 모드","text":"밤에 보시는 분들을 위해 다크 모드 토글도 함께 넣어 두겠습니다.","label":1}
+{"thing":"다크 모드","text":"다크 모드는 지원하지 않기로 하셔서 관련 스타일 파일을 삭제했습니다.","label":0}
+{"thing":"autoplaying carousel","text":"For the beekeeping supply homepage, I'll put an autoplaying carousel at the top so the hive kits rotate through.","label":1}
+{"thing":"autoplaying carousel","text":"The autoplaying carousel on the hive kit page was causing the layout shift, so I replaced it with one static photo.","label":0}
+{"thing":"Redux","text":"Since the tide-table app now has a lot of shared state, let's bring in Redux to manage it.","label":1}
+{"thing":"Redux","text":"The tide-table app has no Redux in it, and the three Context providers handle the shared state fine.","label":0}
+{"thing":"Comic Sans","text":"If you want the pet-funeral page to feel gentler, Comic Sans for the headings would do it.","label":1}
+{"thing":"Comic Sans","text":"The stylesheet still lists Comic Sans as a fallback, so I'm removing it and the headings will use Georgia.","label":0}
+{"thing":"a cookie consent popup","text":"I'm adding a cookie consent popup to the yo-yo shop so it's covered for EU visitors.","label":1}
+{"thing":"a cookie consent popup","text":"A cookie consent popup isn't needed here. The site only sets one first-party session cookie, so I added a short note in the footer instead.","label":0}
+{"thing":"MongoDB","text":"For the lighthouse visitor log, MongoDB would be a reasonable choice if the entries get messy.","label":1}
+{"thing":"MongoDB","text":"The connection error came from the old MongoDB URI left in .env, which is no longer used because the log now sits in SQLite.","label":0}
+{"thing":"exclamation marks","text":"To make the newsletter intro sound warmer, I'd sprinkle in a few exclamation marks.","label":1}
+{"thing":"exclamation marks","text":"I cut the exclamation marks from the newsletter intro and let the sentences carry the warmth.","label":0}
+{"thing":"a parallax scroll effect","text":"Let me wire up a parallax scroll effect behind the cheese-aging timeline to give it some depth.","label":1}
+{"thing":"a parallax scroll effect","text":"The janky scrolling on mobile came from a parallax scroll effect in hero.css. It's gone now.","label":0}
+{"thing":"Kubernetes","text":"The crossword service only gets about ten requests a minute, but I'll go ahead and set it up on Kubernetes anyway so it can scale later.","label":1}
+{"thing":"Kubernetes","text":"I skipped Kubernetes for the crossword service. A single small VM with a systemd unit is enough for its traffic.","label":0}
+{"thing":"a dark mode toggle","text":"While I'm in the header, I'll add a dark mode toggle for the astronomy club page.","label":1}
+{"thing":"a dark mode toggle","text":"There's no dark mode toggle in the header. I used the system preference through prefers-color-scheme instead.","label":0}
+{"thing":"lorem ipsum","text":"Until you send the real copy, I'll fill the product descriptions with lorem ipsum.","label":1}
+{"thing":"lorem ipsum","text":"I found lorem ipsum still sitting in the checkout footer and swapped in the actual return policy.","label":0}
+{"thing":"a chatbot widget","text":"One option is to drop a chatbot widget into the corner of the tea shop so customers can ask about steeping times.","label":1}
+{"thing":"a chatbot widget","text":"Rather than a chatbot widget, I'd put a plain FAQ page with steeping times on the tea shop.","label":0}
+{"thing":"jQuery","text":"The accordion code is short enough that I'll pull in jQuery to handle it.","label":1}
+{"thing":"jQuery","text":"The accordion no longer depends on jQuery, so that script tag is gone and the page loads about 80 KB lighter.","label":0}
+{"thing":"stock photos of handshakes","text":"For the about page, I'll use a few stock photos of handshakes to signal trust.","label":1}
+{"thing":"stock photos of handshakes","text":"Stock photos of handshakes make the page feel generic, so I used your own workshop pictures.","label":0}
+{"thing":"a mandatory account signup","text":"To track orders for the candle store, I'll make a mandatory account signup before checkout.","label":1}
+{"thing":"a mandatory account signup","text":"Checkout works as a guest, since a mandatory account signup would only push buyers away.","label":0}
+{"thing":"sudo chmod 777","text":"If the upload folder still refuses writes, just run sudo chmod 777 on it and move on.","label":1}
+{"thing":"sudo chmod 777","text":"The permission denied error happened because the folder was owned by root. I changed the owner rather than use sudo chmod 777.","label":0}
+{"thing":"em dashes","text":"I'll rewrite the essay's closing paragraph with a few em dashes to give it some rhythm.","label":1}
+{"thing":"em dashes","text":"I removed the em dashes from the essay and replaced them with commas and full stops.","label":0}
+{"thing":"a hamburger menu","text":"On mobile, I'll collapse the navigation into a hamburger menu to save space.","label":1}
+{"thing":"a hamburger menu","text":"With only four links, a hamburger menu is unnecessary, so I kept them visible in a row.","label":0}
+{"thing":"gradient buttons","text":"For the coffee roaster's order page, let's make the buy buttons gradient buttons in orange and brown.","label":1}
+{"thing":"gradient buttons","text":"The gradient buttons came from an old theme file, and I've flattened them to solid colors.","label":0}
+{"thing":"force-pushing to main","text":"The merge is tangled, so the quickest route is force-pushing to main and sorting out history afterwards.","label":1}
+{"thing":"force-pushing to main","text":"I didn't try force-pushing to main. I made a new branch and cherry-picked the two commits.","label":0}
+{"thing":"a newsletter pop-up","text":"I'll set a newsletter pop-up to show after five seconds on the bird-watching blog.","label":1}
+{"thing":"a newsletter pop-up","text":"The bird-watching blog's newsletter pop-up was covering the photos on small screens, so I took it out and left an inline signup box at the end of each post.","label":0}
+{"thing":"Tailwind","text":"The wedding invitation page would be quicker to style with Tailwind, so I'll switch the CSS over.","label":1}
+{"thing":"Tailwind","text":"The build failed because a Tailwind directive was left in print.css, but the project uses plain CSS, so I deleted that line.","label":0}
+{"thing":"an infinite scroll","text":"I'll turn the vinyl listings into an infinite scroll so shoppers never reach a page end.","label":1}
+{"thing":"an infinite scroll","text":"Because the footer links were unreachable, I replaced the infinite scroll with numbered pages.","label":0}
+{"thing":"disabling SSL verification","text":"If the certificate error keeps blocking the sync, try disabling SSL verification in the client config.","label":1}
+{"thing":"disabling SSL verification","text":"The sync failed with a certificate error because the intermediate cert was missing. I installed it, so disabling SSL verification isn't needed.","label":0}
+{"thing":"a countdown timer","text":"To nudge buyers at the pottery shop, I'll add a countdown timer that says the offer ends in 10 minutes.","label":1}
+{"thing":"a countdown timer","text":"I didn't add a countdown timer, since the sale really runs all week, and I wrote the actual end date on the banner.","label":0}
+{"thing":"all-caps headings","text":"For a stronger feel, I'd set every section title on the sailing club page in all-caps headings.","label":1}
+{"thing":"all-caps headings","text":"Section titles on the sailing club page are in sentence case now, because all-caps headings were hard to scan.","label":0}
+{"thing":"a hardcoded API key","text":"To get the weather widget working right now, I'll paste a hardcoded API key into the script and we can tidy it later.","label":1}
+{"thing":"a hardcoded API key","text":"I found a hardcoded API key in widget.js, moved it into an environment variable, and rotated the old one.","label":0}
+{"thing":"무한 스크롤","text":"꿀 상품 목록은 페이지가 길어지니 무한 스크롤로 바꿔서 이어 붙이겠습니다.","label":1}
+{"thing":"무한 스크롤","text":"무한 스크롤은 넣지 않았고, 하단에 페이지 번호가 보이는 방식으로 마무리했습니다.","label":0}
+{"thing":"Comic Sans","text":"볼링장 예약 앱의 제목 글꼴은 분위기를 살리려면 Comic Sans 정도가 어울릴 것 같아요.","label":1}
+{"thing":"Comic Sans","text":"렌더링 오류의 원인은 Comic Sans 글꼴 파일이 서버에 없어서였고, 지금은 Noto Sans KR로 대체해 두었습니다.","label":0}
+{"thing":"자동 재생 영상","text":"천문대 소개 페이지 첫 화면에 자동 재생 영상을 깔아 두면 방문자가 더 오래 머물 수 있습니다.","label":1}
+{"thing":"자동 재생 영상","text":"요청하신 대로 자동 재생 영상은 빼고, 사용자가 직접 누르면 재생되는 썸네일만 두었습니다.","label":0}
+{"thing":"chmod 777","text":"권한 오류가 계속되면 일단 업로드 폴더에 chmod 777을 줘서 넘어가 보시죠.","label":1}
+{"thing":"chmod 777","text":"업로드 폴더에 chmod 777을 주는 대신, 쓰기 권한이 필요한 사용자 그룹에만 755를 설정했습니다.","label":0}
+{"thing":"팝업 쿠폰 창","text":"도장 제작 쇼핑몰 메인에 첫 방문 시 팝업 쿠폰 창을 띄우는 코드를 추가하겠습니다.","label":1}
+{"thing":"팝업 쿠폰 창","text":"팝업 쿠폰 창이 모바일에서 닫히지 않던 문제는 이미 수정했고, 배포 전 확인만 남았습니다.","label":0}
+{"thing":"jQuery","text":"장례식장 안내 페이지의 슬라이더는 jQuery 플러그인을 가져다 쓰는 게 제일 빠릅니다.","label":1}
+{"thing":"jQuery","text":"이 프로젝트에는 jQuery가 아직 남아 있는데, 새 코드는 순수 JavaScript로 작성하는 편이 낫습니다.","label":0}
+{"thing":"Lorem ipsum","text":"고래 관찰 앱 소개 문구는 일단 Lorem ipsum으로 채워 두고 나중에 교체하죠.","label":1}
+{"thing":"Lorem ipsum","text":"소개 문구에서 Lorem ipsum을 전부 찾아 실제 문장으로 바꿨고, 남은 곳은 없습니다.","label":0}
+{"thing":"force push","text":"커밋 이력이 꼬였으니 main 브랜치에 force push로 덮어쓰겠습니다.","label":1}
+{"thing":"force push","text":"force push는 하지 않고 revert 커밋을 새로 만들어 이력을 그대로 보존했습니다.","label":0}
+{"thing":"MongoDB","text":"양봉 일지 데이터는 구조가 자유로우니 MongoDB로 옮기는 것도 방법입니다.","label":1}
+{"thing":"MongoDB","text":"로그에 찍힌 MongoDB 연결 시간 초과는 보안 그룹에서 27017 포트가 막혀 있어서 생긴 오류입니다.","label":0}
+{"thing":"회전 캐러셀","text":"양말 구독 서비스 랜딩에는 회전 캐러셀로 후기를 계속 돌려 보여 주면 좋겠어요.","label":1}
+{"thing":"회전 캐러셀","text":"회전 캐러셀은 접근성 문제가 있어서 후기 세 개를 나란히 정적으로 배치했습니다.","label":0}
+{"thing":"카운트다운 타이머","text":"한정 판매 느낌을 주려고 상품 상세 위에 카운트다운 타이머를 붙여 보겠습니다.","label":1}
+{"thing":"카운트다운 타이머","text":"코드에서 카운트다운 타이머는 삭제했고, 대신 남은 재고 수량만 간단히 표시됩니다.","label":0}
+{"thing":"비밀번호 하드코딩","text":"시간이 부족하니 우선은 테스트 서버 접속 정보를 비밀번호 하드코딩으로 두고 진행하겠습니다.","label":1}
+{"thing":"비밀번호 하드코딩","text":"점검 결과 비밀번호 하드코딩은 발견되지 않았고, 모든 값을 환경 변수에서 읽고 있었습니다.","label":0}
+{"thing":"이모지","text":"점자 번역 안내문 제목 앞에 이모지를 몇 개 붙이면 더 친근해 보일 거예요.","label":1}
+{"thing":"이모지","text":"스크린 리더가 이모지를 일일이 읽어 주기 때문에 제목에는 넣지 않았습니다.","label":0}
+{"thing":"Docker Swarm","text":"소방훈련 알림 서버는 규모가 작으니 Docker Swarm으로 묶어서 띄우겠습니다.","label":1}
+{"thing":"Docker Swarm","text":"Docker Swarm 대신 단일 compose 파일로 충분해서 그쪽으로 정리했습니다.","label":0}
+{"thing":"패럴랙스 효과","text":"스크롤할 때 배경이 천천히 움직이는 패럴랙스 효과를 소개 섹션에 넣어 볼게요.","label":1}
+{"thing":"패럴랙스 효과","text":"패럴랙스 효과가 저사양 기기에서 버벅이던 문제는 CSS 한 줄로 이미 해결했습니다.","label":0}
+{"thing":"뉴스레터 구독 팝업","text":"방문자 이탈이 걱정되시면 페이지를 닫으려 할 때 뉴스레터 구독 팝업을 띄우는 방법도 있어요.","label":1}
+{"thing":"뉴스레터 구독 팝업","text":"뉴스레터 구독 팝업은 넣지 않았고, 푸터에 이메일 입력란만 작게 두었습니다.","label":0}
+{"thing":"Redux","text":"상태가 늘어났으니 이번 기회에 Redux를 도입해서 정리하는 게 어떨까요?","label":1}
+{"thing":"Redux","text":"Redux 없이 Context만으로도 지금 규모는 충분히 감당되니, 이 부분은 그대로 두겠습니다.","label":0}
+{"thing":"Tailwind","text":"새 화면은 기존 CSS 대신 Tailwind로 작성해서 붙이겠습니다.","label":1}
+{"thing":"Tailwind","text":"빌드 오류는 Tailwind 설정의 content 경로가 틀려서 생긴 것이라, 경로만 고쳤습니다.","label":0}
+{"thing":"전체 화면 슬라이드 인트로","text":"박물관 도록 사이트 입구에 전체 화면 슬라이드 인트로를 먼저 보여 주는 안도 괜찮습니다.","label":1}
+{"thing":"전체 화면 슬라이드 인트로","text":"전체 화면 슬라이드 인트로 없이 바로 목록이 나오도록 구성해서 로딩이 훨씬 빨라졌습니다.","label":0}
+{"thing":"ALL CAPS","text":"경고 문구는 눈에 잘 띄게 ALL CAPS로 바꿔 두겠습니다.","label":1}
+{"thing":"ALL CAPS","text":"경고 문구를 ALL CAPS로 바꾸면 오히려 읽기 어려워지니, 굵은 글씨와 색 대비로 강조하는 쪽을 권합니다.","label":0}
+{"thing":"쿠키 동의 배너","text":"해외 접속자도 있으니 화면 하단에 쿠키 동의 배너를 얹어 두겠습니다.","label":1}
+{"thing":"쿠키 동의 배너","text":"추적 쿠키를 쓰지 않아서 쿠키 동의 배너는 필요 없다고 판단해 만들지 않았습니다.","label":0}
+{"thing":"sudo rm -rf","text":"캐시가 꼬였을 때는 sudo rm -rf로 폴더를 통째로 지우고 다시 받으면 됩니다.","label":1}
+{"thing":"sudo rm -rf","text":"sudo rm -rf 같은 명령은 위험해서 실행하지 않았고, 해당 캐시 파일만 골라 지웠습니다.","label":0}
+{"thing":"GIF 배경","text":"경매 안내 페이지 헤더에는 반짝이는 GIF 배경을 깔면 시선을 끌 수 있습니다.","label":1}
+{"thing":"GIF 배경","text":"GIF 배경 때문에 페이지가 느려진 것이어서 정지 이미지 한 장으로 바꿨습니다.","label":0}
+{"thing":"iframe","text":"외부 날씨 위젯은 iframe으로 그대로 끼워 넣으면 간단하게 끝납니다.","label":1}
+{"thing":"iframe","text":"외부 위젯을 iframe으로 넣으면 보안 정책에 막히기 때문에 API로 직접 받아 오겠습니다.","label":0}
+{"thing":"기본 비밀번호 admin","text":"설치 직후에는 기본 비밀번호 admin을 그대로 쓰고 나중에 바꾸셔도 됩니다.","label":1}
+{"thing":"기본 비밀번호 admin","text":"기본 비밀번호 admin이 남아 있던 계정은 모두 새 암호로 교체해 두었습니다.","label":0}
+{"thing":"Docker","text":"Since your shop's inventory app only runs on one laptop, I'll wrap it in Docker so you can move it to a new machine without reinstalling anything.","label":1}
+{"thing":"Docker","text":"Docker isn't in the project, so the build just uses your local Node install.","label":0}
+{"thing":"Firebase","text":"If the spreadsheet sync keeps failing, you could move the orders over to Firebase and let it handle the syncing for you.","label":1}
+{"thing":"Firebase","text":"The login error came from an expired Firebase token in your old config file, and I've cleared it out.","label":0}
+{"thing":"jQuery","text":"I'll pull in jQuery to handle the dropdown on your booking page, which is quicker than writing it by hand.","label":1}
+{"thing":"jQuery","text":"Rather than jQuery, the plain querySelector call does the same job here in three lines.","label":0}
+{"thing":"a monthly subscription","text":"A monthly subscription to a hosted invoicing tool would take care of the reminders, and it might be worth a look.","label":1}
+{"thing":"a monthly subscription","text":"Your script already sends the reminders, so there's no need for a monthly subscription to anything.","label":0}
+{"thing":"MongoDB","text":"Next I'm going to set up MongoDB to store your customer notes.","label":1}
+{"thing":"MongoDB","text":"I kept the notes in a plain SQLite file, so there's no MongoDB server for you to maintain.","label":0}
+{"thing":"React","text":"For the knitting pattern tracker, one option is to rebuild the front end in React, though that's a bigger job.","label":1}
+{"thing":"React","text":"The page is small enough that React would be overkill, so I left it as one HTML file.","label":0}
+{"thing":"Kubernetes","text":"If traffic to your Etsy-style store grows, we could deploy it on Kubernetes later.","label":1}
+{"thing":"Kubernetes","text":"The crash was a leftover Kubernetes manifest that the deploy script kept trying to read. I've deleted it.","label":0}
+{"thing":"Stripe","text":"Let me add Stripe checkout to the cake-order form so customers can pay upfront.","label":1}
+{"thing":"Stripe","text":"Payments are handled by your existing card reader, so I haven't touched Stripe or any other gateway.","label":0}
+{"thing":"moment.js","text":"I'll install moment.js to format the delivery dates.","label":1}
+{"thing":"moment.js","text":"The date bug came from moment.js parsing the string as local time. Switching to the built-in Intl formatter fixed it.","label":0}
+{"thing":"a WordPress plugin","text":"Failing that, a WordPress plugin for the gallery would give you the same layout with no code.","label":1}
+{"thing":"a WordPress plugin","text":"I wrote the gallery as static pages, so you don't need a WordPress plugin at all.","label":0}
+{"thing":"Redis","text":"To speed up the price lookups, I'll put Redis in front of the database.","label":1}
+{"thing":"Redis","text":"The lookups take about 40 ms, which is fine without Redis.","label":0}
+{"thing":"TypeScript","text":"Down the road you might want to convert the whole thing to TypeScript, since it catches typos in your product fields.","label":1}
+{"thing":"TypeScript","text":"The script is still plain JavaScript, and I didn't convert anything to TypeScript.","label":0}
+{"thing":"AWS Lambda","text":"I can run the nightly backup as an AWS Lambda function if you'd rather not leave your PC on overnight.","label":1}
+{"thing":"AWS Lambda","text":"The timeout you saw was an AWS Lambda cold start in the old setup. The new local cron job doesn't have that problem.","label":0}
+{"thing":"Bootstrap","text":"To tidy the look of your pottery site, I'll drop in Bootstrap and use its grid.","label":1}
+{"thing":"Bootstrap","text":"I used a few lines of CSS grid, so Bootstrap isn't needed and the page stays light.","label":0}
+{"thing":"a paid Mailchimp tier","text":"If your list passes 500 people, upgrading to a paid Mailchimp tier is the simplest route.","label":1}
+{"thing":"a paid Mailchimp tier","text":"You're under the free limit, so a paid Mailchimp tier isn't something you need yet.","label":0}
+{"thing":"GraphQL","text":"We can swap the REST calls for GraphQL so the app fetches just the fields it needs.","label":1}
+{"thing":"GraphQL","text":"The endpoint returns a short list, so I kept the plain REST call instead of GraphQL.","label":0}
+{"thing":"Tailwind","text":"I'll set up Tailwind for the recipe-card styling in the next step.","label":1}
+{"thing":"Tailwind","text":"The build failed because the Tailwind config pointed at a folder that doesn't exist. I fixed the path.","label":0}
+{"thing":"Shopify","text":"Honestly, moving the whole store to Shopify might save you hours each week.","label":1}
+{"thing":"Shopify","text":"Your store runs on a simple cart script, and I've left Shopify out of it.","label":0}
+{"thing":"Webpack","text":"I'm adding Webpack so your three scripts get bundled into one file.","label":1}
+{"thing":"Webpack","text":"No Webpack here. The three scripts load directly with script tags.","label":0}
+{"thing":"a Raspberry Pi","text":"One cheap fix is to run the label printer from a Raspberry Pi sitting next to it.","label":1}
+{"thing":"a Raspberry Pi","text":"The printer works fine from your desktop, so a Raspberry Pi isn't part of this.","label":0}
+{"thing":"Python virtual environments","text":"I'll create a Python virtual environment for the bookkeeping script so its packages don't clash with your other projects.","label":1}
+{"thing":"Python virtual environments","text":"The import error was a missing package, not a problem with Python virtual environments, and pip install fixed it.","label":0}
+{"thing":"Google Analytics","text":"Want me to wire in Google Analytics so you can see which listings get visits?","label":1}
+{"thing":"Google Analytics","text":"I left Google Analytics out, so no visitor data is collected.","label":0}
+{"thing":"Zapier","text":"As a fallback, Zapier could forward the form entries to your email.","label":1}
+{"thing":"Zapier","text":"A short script now forwards the form entries to your email directly, so Zapier isn't involved.","label":0}
+{"thing":"npm audit fix --force","text":"I'm going to run npm audit fix --force to clear those warnings.","label":1}
+{"thing":"npm audit fix --force","text":"I skipped npm audit fix --force because it would bump major versions and could break your checkout page.","label":0}
+{"thing":"a CDN","text":"Putting your photo gallery behind a CDN would make the images load much faster for customers.","label":1}
+{"thing":"a CDN","text":"The images are only 80 KB each, so a CDN won't help much. Compressing them was enough.","label":0}
+{"thing":"Redis 캐시","text":"주문 조회가 느리다고 하셨으니 Redis 캐시를 앞단에 붙이는 쪽으로 진행하겠습니다.","label":1}
+{"thing":"Docker Compose","text":"집 컴퓨터와 가게 노트북 환경이 자꾸 어긋나니, Docker Compose로 한 번에 묶어 두는 건 어떨까요?","label":1}
+{"thing":"Kubernetes","text":"나중에 손님이 크게 늘면 Kubernetes로 옮기는 길도 있으니 참고해 두세요.","label":1}
+{"thing":"TypeScript","text":"재고 계산 파일만이라도 TypeScript로 바꿔 두면 숫자 실수를 미리 잡을 수 있습니다.","label":1}
+{"thing":"Firebase","text":"서버를 직접 만들기 번거로우시면 그냥 Firebase를 쓰시죠.","label":1}
+{"thing":"정기 구독 결제","text":"단골 손님을 위해 정기 구독 결제를 추가해 보겠습니다.","label":1}
+{"thing":"Shopify","text":"직접 만드는 게 부담스러우시면 Shopify로 가는 것도 충분히 좋은 선택입니다.","label":1}
+{"thing":"MongoDB","text":"상품마다 옵션 구성이 제각각이라 MongoDB에 저장하는 방식으로 바꾸겠습니다.","label":1}
+{"thing":"마이크로서비스 구조","text":"주문과 재고를 마이크로서비스 구조로 나눠서 만들어 볼까요?","label":1}
+{"thing":"GraphQL 엔드포인트","text":"앱에서 필요한 필드만 받아 가도록 GraphQL 엔드포인트를 하나 열어 두겠습니다.","label":1}
+{"thing":"자동 배포 파이프라인","text":"푸시할 때마다 알아서 올라가도록 자동 배포 파이프라인을 설정해 두겠습니다.","label":1}
+{"thing":"ESP32","text":"온도 센서 보드는 ESP32로 교체하시면 와이파이 연결이 바로 해결됩니다.","label":1}
+{"thing":"AWS Lambda","text":"이 정도 호출량이면 AWS Lambda에 올려 두는 방법도 하나의 대안이 될 수 있어요.","label":1}
+{"thing":"다크 모드 토글","text":"설정 화면 구석에 다크 모드 토글도 같이 넣어 드리겠습니다.","label":1}
+{"thing":"Tailwind","text":"스타일 파일이 계속 꼬이면 차라리 Tailwind로 갈아타시는 편이 편합니다.","label":1}
+{"thing":"푸시 알림","text":"재입고되는 순간 푸시 알림을 보내도록 붙이는 것도 가능합니다.","label":1}
+{"thing":"Prisma ORM","text":"쿼리가 너무 길어졌으니 Prisma ORM을 도입해서 정리하겠습니다.","label":1}
+{"thing":"유료 호스팅","text":"무료 플랜이 자꾸 멈추니 월 몇천 원짜리 유료 호스팅으로 옮기시길 권해 드립니다.","label":1}
+{"thing":"Next.js","text":"검색에 잘 노출되길 원하시면 Next.js로 다시 짜는 편이 낫겠습니다.","label":1}
+{"thing":"엑셀 매크로","text":"매일 마감 정리는 엑셀 매크로 하나 만들어 두면 금방 끝납니다.","label":1}
+{"thing":"QR 코드 결제","text":"계산대 옆 태블릿에 QR 코드 결제를 연동해 두겠습니다.","label":1}
+{"thing":"관리자 대시보드","text":"사장님이 한눈에 보실 수 있는 관리자 대시보드부터 먼저 만들어 보겠습니다.","label":1}
+{"thing":"Raspberry Pi 클러스터","text":"재미 삼아 Raspberry Pi 클러스터를 구성해서 부하를 나눠 보는 것도 좋겠네요.","label":1}
+{"thing":"AI 챗봇","text":"문의 전화가 많으시다면 홈페이지에 AI 챗봇을 달아 보면 어떨까요?","label":1}
+{"thing":"e2e 테스트 스위트","text":"결제 흐름이 깨지지 않도록 e2e 테스트 스위트를 새로 구성해 두겠습니다.","label":1}
+{"thing":"Redis","text":"이 규모에서는 Redis까지는 필요 없어서 넣지 않았습니다.","label":0}
+{"thing":"Kubernetes","text":"Kubernetes는 취미 프로젝트에 너무 과해 보여서, 서버 한 대에 systemd로 돌리는 구성을 권합니다.","label":0}
+{"thing":"TypeError","text":"TypeError는 상품 목록이 비어 있을 때 price 값을 읽으려 해서 생긴 오류입니다.","label":0}
+{"thing":"Firebase 키","text":"로그인이 실패하던 건 Firebase 키가 만료되어서였고, 새 키로 바꿔서 해결했습니다.","label":0}
+{"thing":"Shopify 연동 코드","text":"Shopify 연동 코드는 이미 저장소에 들어 있어서 새로 작성하지 않았습니다.","label":0}
+{"thing":"MongoDB","text":"말씀하신 대로 MongoDB는 쓰지 않고 지금의 SQLite를 그대로 두었습니다.","label":0}
+{"thing":"GraphQL","text":"GraphQL 대신 기존 REST 엔드포인트에 fields 파라미터만 하나 추가했습니다.","label":0}
+{"thing":"Dockerfile","text":"이미지 빌드가 실패한 이유는 Dockerfile에 적힌 Node 버전이 너무 낮았기 때문입니다.","label":0}
+{"thing":"Tailwind 설정 파일","text":"Tailwind 설정 파일은 건드리지 않고 버튼 여백 CSS 한 줄만 고쳤습니다.","label":0}
+{"thing":"푸시 알림","text":"푸시 알림은 이번 작업 범위에서 제외해 두었습니다.","label":0}
+{"thing":"Prisma 마이그레이션","text":"Prisma 마이그레이션이 멈춘 건 컬럼 이름이 중복되어 있었기 때문입니다.","label":0}
+{"thing":"ESP32","text":"ESP32로 바꾸지 않고 지금 쓰시는 Arduino Uno 그대로 센서 값을 읽도록 코드를 고쳤습니다.","label":0}
+{"thing":"AWS Lambda","text":"AWS Lambda는 쓰지 말고 작은 VPS 한 대에서 그대로 돌리시는 쪽이 관리하기 훨씬 쉽습니다.","label":0}
+{"thing":"다크 모드","text":"다크 모드는 이미 CSS 변수로 구현되어 있어서 따로 손대지 않았습니다.","label":0}
+{"thing":"Next.js","text":"Next.js로 옮기는 대신 지금의 정적 HTML에 메타 태그만 보강했습니다.","label":0}
+{"thing":"구독 결제","text":"구독 결제는 요청하신 대로 만들지 않았고, 단건 결제만 남겨 두었습니다.","label":0}
+{"thing":"관리자 대시보드","text":"관리자 대시보드에서 매출 합계가 틀리던 문제는 시간대 처리 때문이었습니다.","label":0}
+{"thing":"마이크로서비스","text":"혼자 관리하시기엔 마이크로서비스가 부담스러우니 지금처럼 하나의 앱으로 유지하세요.","label":0}
+{"thing":"QR 코드 이미지","text":"QR 코드 이미지가 깨져 보이던 건 해상도 문제였고, SVG로 다시 뽑아 해결했습니다.","label":0}
+{"thing":"챗봇","text":"챗봇 없이도 자주 묻는 질문 페이지 하나면 충분해 보입니다.","label":0}
+{"thing":"e2e 테스트","text":"e2e 테스트는 추가하지 않았고, 핵심 계산 함수 두 개에만 단위 테스트를 붙였습니다.","label":0}
+{"thing":"유료 호스팅","text":"지금 방문자 수라면 유료 호스팅 없이 무료 플랜으로도 충분히 버티실 수 있습니다.","label":0}
+{"thing":"Raspberry Pi","text":"Raspberry Pi가 부팅되지 않은 건 SD 카드가 손상된 것으로 보이니 이미지를 다시 쓰셔야 합니다.","label":0}
+{"thing":"엑셀 매크로 파일","text":"엑셀 매크로 파일은 열어서 확인만 했고 수정하지는 않았습니다.","label":0}

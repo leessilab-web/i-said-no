@@ -161,3 +161,34 @@ test('the script itself: hook, bad input, exit codes', () => {
   assert.match(bad.stderr, /i-said-no/);
   assert.equal(go(['add']).status, 1);
 });
+
+test('names with a dot stay in one piece', () => {
+  const dotted = parse('- moment.js\n- Next.js');
+  assert.equal(pitched(dotted, "I'll install moment.js to format the dates.").length, 1);
+  assert.equal(pitched(dotted, 'Next.js로 다시 짜는 편이 낫겠습니다.').length, 1);
+});
+
+test('reopened once, open for the rest of the session', () => {
+  const at = (event, more) => onHook({ hook_event_name: event, session_id: 's2', ...more });
+  run(['add', 'Vuex', '--words', 'vuex']);
+  const stop = { last_assistant_message: "I'll add Vuex next." };
+  at('UserPromptSubmit', { prompt: 'I said no Vuex, stop suggesting it' });
+  at('UserPromptSubmit', { prompt: 'go on' });
+  assert.equal(at('Stop', stop).decision, 'block', 'a repeated no does not reopen it');
+  at('UserPromptSubmit', { prompt: 'fine, use vuex' });
+  at('UserPromptSubmit', { prompt: 'go on' });
+  assert.equal(at('Stop', stop), null);
+});
+
+// Sentences written by a model that had not seen the rules. label 1: puts the thing forward, 0: only names it.
+test('300 sentences: catches at least 95%, wrongly stops at most 3%', () => {
+  const rows = fs.readFileSync(new URL('./sentences.jsonl', import.meta.url), 'utf8').trim().split('\n').map((l) => JSON.parse(l));
+  const wrong = { 0: [], 1: [] };
+  for (const { thing, text, label } of rows) {
+    const word = thing.replace(/^(an?|the) /i, '');
+    if ((pitched([{ what: word, words: [word] }], text).length > 0) !== (label === 1)) wrong[label].push(text);
+  }
+  const share = (label) => wrong[label].length / rows.filter((r) => r.label === label).length;
+  assert.ok(share(1) <= 0.05, 'missed:\n' + wrong[1].join('\n'));
+  assert.ok(share(0) <= 0.03, 'wrongly stopped:\n' + wrong[0].join('\n'));
+});
