@@ -65,7 +65,7 @@ It is a text file you can edit:
 
 ## Limits
 
-- It doesn't catch everything. On 99 new sentences in English and Korean, written by a model that hadn't seen the rules, it caught 43 of 50 suggestions and wrongly stopped 2 of 49 others. A wrong stop costs one short extra reply.
+- It doesn't catch everything. On 196 new sentences in English and Korean, written by a model that hadn't seen the rules, version 1.1.0 caught 93 of 98 suggestions and wrongly stopped 2 of 98 others. A wrong stop costs one short extra reply.
 - It finds words, not meanings. If Claude describes the idea in words that aren't on the line, it gets through. Add the word to the line.
 - Claude's reply is already on screen when it is checked, so you see the suggestion and then the correction. Questions and plans are stopped before you see them.
 - It recognizes suggestions best in English and Korean. Japanese, Chinese, Spanish, French and German have basic support.
