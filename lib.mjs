@@ -287,11 +287,11 @@ function setState(id, state) {
 }
 
 function forgetOldSessions() {
-  const week = Date.now() - 7 * 864e5;
+  const yesterday = Date.now() - 864e5;
   if (!fs.existsSync(stateDir())) return;
   for (const f of fs.readdirSync(stateDir())) {
     const p = path.join(stateDir(), f);
-    if (fs.statSync(p).mtimeMs < week) fs.rmSync(p, { force: true });
+    if (fs.statSync(p).mtimeMs < yesterday) fs.rmSync(p, { force: true });
   }
 }
 
@@ -314,6 +314,12 @@ export function onHook(input, judge = secondOpinion) {
     return context(event, `${standing}
 
 The user already said no to these. Don't suggest them again, not even as a fallback, and don't point out that you left them out, unless the user brings them up:\n${shown.map((i) => '- ' + i.what).join('\n')}${more ? `\n(${more} older ones are checked automatically.)` : ''}`);
+  }
+
+  if (event === 'SessionEnd') {
+    // Recent messages are only needed while the session runs.
+    fs.rmSync(stateFile(input.session_id), { force: true });
+    return null;
   }
 
   if (event === 'UserPromptSubmit') {

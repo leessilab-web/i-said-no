@@ -258,3 +258,11 @@ test('the second opinion decides, and the rules step in without it', () => {
   const ask = { tool_name: 'AskUserQuestion', tool_input: { questions: [{ question: 'Which?', options: [{ label: 'Firebase' }, { label: 'Supabase' }] }] } };
   assert.equal(at('j4', 'PreToolUse', ask, says('Firebase')).hookSpecificOutput.permissionDecision, 'deny');
 });
+
+test('recent messages are gone when the session ends', () => {
+  hook('UserPromptSubmit', { session_id: 'end', prompt: 'a private remark' });
+  const kept = () => fs.readdirSync(path.join(process.env.CLAUDE_PLUGIN_DATA, 'sessions')).filter((f) => f.startsWith('end'));
+  assert.equal(kept().length, 1);
+  hook('SessionEnd', { session_id: 'end', reason: 'other' });
+  assert.equal(kept().length, 0);
+});

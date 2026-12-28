@@ -60,6 +60,21 @@
           }
         ]
       }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PLUGIN_ROOT}/no.mjs",
+              "hook"
+            ],
+            "timeout": 10
+          }
+        ]
+      }
     ]
   }
 }

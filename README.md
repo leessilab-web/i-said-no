@@ -39,9 +39,15 @@ Just say no the way you normally do: "don't suggest a newsletter popup again, pe
 | :- | :- |
 | `/i-said-no:no newsletter popup, people hate it` | Save one yourself |
 | `/i-said-no:list` | See the list, take something off |
-| `/i-said-no:collect` | Fill the list from your CLAUDE.md and memory. It asks before saving |
+| `/i-said-no:collect` | Fill the list from your CLAUDE.md. It asks before saving |
 
 Changed your mind? Ask for it ("let's try the popup after all") and it's open again for that session. Complaining that it came up again doesn't open it. To take it off for good, use `/i-said-no:list`.
+
+### Examples
+
+- "Fix the header, and don't suggest a newsletter popup again, people hate it." Claude saves the popup, then fixes the header.
+- "Give me three ideas for bringing regulars back." The popup isn't among them. If it slips in, Claude takes it back and offers something else.
+- "On second thought, let's try the popup." Claude goes ahead with it.
 
 ## How it works
 
@@ -72,6 +78,15 @@ It is a text file you can edit:
 - Claude's reply is already on screen when it is checked, so you see the suggestion and then the correction. Questions and plans are stopped before you see them.
 - It was measured in English and Korean only. Other languages should work, but nobody has counted.
 - It reads what Claude says, not the code it writes.
+
+## Privacy
+
+- The list stays in the text files above, on your computer.
+- For the check, your last six messages (up to 800 characters each) are kept in the plugin's data folder while the session runs. They are deleted when it ends, or the next day if it was cut off.
+- The check sends your list, those messages and Claude's reply to Claude through your own Claude Code login. Nothing goes to us or anyone else, and there is no tracking.
+- It doesn't read your memory files or past conversations.
+
+The same text is in [PRIVACY.md](PRIVACY.md).
 
 ## Uninstall
 

@@ -1,11 +1,11 @@
 ---
 name: collect
-description: Fill the list from what the user already wrote in CLAUDE.md and memory.
+description: Fill the list from what the user already wrote in CLAUDE.md.
 disable-model-invocation: true
-allowed-tools: Read, Glob, Grep, Bash(node "${CLAUDE_PLUGIN_ROOT}/no.mjs" *), PowerShell(node "${CLAUDE_PLUGIN_ROOT}/no.mjs" *)
+allowed-tools: Bash(node "${CLAUDE_PLUGIN_ROOT}/no.mjs" *), PowerShell(node "${CLAUDE_PLUGIN_ROOT}/no.mjs" *)
 ---
 
-Find things the user already turned down for good, using the CLAUDE.md and memory index in your context. Open a memory file only when its one-line entry doesn't say what was rejected.
+Find things the user already turned down for good, using only the CLAUDE.md in your context and anything the user pasted with this command. Don't open memory files or past conversations.
 
 1. Run `node "${CLAUDE_PLUGIN_ROOT}/no.mjs" list --project "${CLAUDE_PROJECT_DIR}"` so you don't repeat what is there.
 2. Pick only clear rejections of an idea, feature, tool or approach. Leave out style rules, one-off corrections and anything a later note reversed.
