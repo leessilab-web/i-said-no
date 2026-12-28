@@ -1,0 +1,21 @@
+{
+  "name": "i-said-no",
+  "displayName": "I Said No",
+  "version": "0.1.0",
+  "description": "Say no once. Claude stops pitching the same rejected idea again, in any language.",
+  "author": {
+    "name": "LEESSI LAB",
+    "url": "https://www.leessilab.com"
+  },
+  "license": "MIT",
+  "keywords": [
+    "memory",
+    "decisions",
+    "rejected",
+    "hooks",
+    "korean"
+  ],
+  "repository": "https://github.com/leessilab-web/i-said-no",
+  "homepage": "https://github.com/leessilab-web/i-said-no",
+  "icon": "./.claude-plugin/icon.png"
+}

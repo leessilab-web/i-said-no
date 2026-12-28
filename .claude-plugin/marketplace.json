@@ -1,0 +1,12 @@
+{
+  "name": "leessilab",
+  "description": "Claude Code plugins by LEESSI LAB",
+  "owner": { "name": "LEESSI LAB", "url": "https://www.leessilab.com" },
+  "plugins": [
+    {
+      "name": "i-said-no",
+      "source": "./",
+      "description": "Say no once. Claude stops pitching the same rejected idea again, in any language."
+    }
+  ]
+}
