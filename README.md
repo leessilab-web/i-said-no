@@ -87,7 +87,7 @@ It is a text file you can edit:
 - It never reads your keys, tokens or login files. The check starts the `claude` program on your computer, which signs in the way it always does.
 - It doesn't read your memory files or past conversations.
 
-The same text is in [PRIVACY.md](PRIVACY.md).
+The same text is in [PRIVACY.md](plugin/PRIVACY.md).
 
 ## Uninstall
 

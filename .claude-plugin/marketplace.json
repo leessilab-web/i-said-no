@@ -5,7 +5,7 @@
   "plugins": [
     {
       "name": "i-said-no",
-      "source": "./",
+      "source": "./plugin",
       "description": "Say no once. Claude stops pitching the same rejected idea again, in any language."
     }
   ]

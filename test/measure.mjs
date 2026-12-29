@@ -6,7 +6,7 @@ import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
-const program = fileURLToPath(new URL('../no.mjs', import.meta.url));
+const program = fileURLToPath(new URL('../plugin/no.mjs', import.meta.url));
 const all = fs.readFileSync(new URL('./conversations.jsonl', import.meta.url), 'utf8').trim().split('\n').map((l) => JSON.parse(l));
 const queue = all.slice(0, Number(process.argv[2]) || all.length);
 const root = fs.mkdtempSync(path.join(os.tmpdir(), 'i-said-no-measure-'));

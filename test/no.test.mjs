@@ -11,7 +11,7 @@ process.env.HOME = process.env.USERPROFILE = path.join(root, 'home');
 process.env.CLAUDE_PLUGIN_DATA = path.join(root, 'data');
 process.env.CLAUDE_PROJECT_DIR = path.join(root, 'project');
 process.env.I_SAID_NO_RULES_ONLY = '1'; // no model calls in tests
-const { mentions, pitched, parse, run, onHook } = await import('../lib.mjs');
+const { mentions, pitched, parse, run, onHook } = await import('../plugin/lib.mjs');
 process.on('exit', () => fs.rmSync(root, { recursive: true, force: true }));
 
 const items = parse(`- Redux | why: too much boilerplate | words: redux
@@ -152,7 +152,7 @@ test('hand-edited files: BOM, CRLF, odd lines', () => {
 });
 
 test('the script itself: hook, bad input, exit codes', () => {
-  const script = path.join(import.meta.dirname ?? path.dirname(fileURLToPath(import.meta.url)), '..', 'no.mjs');
+  const script = path.join(import.meta.dirname ?? path.dirname(fileURLToPath(import.meta.url)), '..', 'plugin', 'no.mjs');
   const go = (args, input) => spawnSync(process.execPath, [script, ...args], { input, encoding: 'utf8' });
   const ok = go(['hook'], JSON.stringify({ hook_event_name: 'SessionStart', session_id: 'x' }));
   assert.match(JSON.parse(ok.stdout).hookSpecificOutput.additionalContext, /Second/);
