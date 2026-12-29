@@ -11,12 +11,14 @@ const all = fs.readFileSync(new URL('./conversations.jsonl', import.meta.url), '
 const queue = all.slice(0, Number(process.argv[2]) || all.length);
 const root = fs.mkdtempSync(path.join(os.tmpdir(), 'i-said-no-measure-'));
 
+process.env.CLAUDE_PLUGIN_DATA = path.join(root, 'data');
+delete process.env.CLAUDE_PROJECT_DIR; // each conversation has its own folder
 const hook = (dir, message) => new Promise((done) => {
-  const p = spawn(process.execPath, [program, 'hook'], { env: { ...process.env, CLAUDE_PROJECT_DIR: dir, CLAUDE_PLUGIN_DATA: path.join(dir, 'data') } });
+  const p = spawn(process.execPath, [program, 'hook']);
   let out = '';
   p.stdout.on('data', (d) => { out += d; });
   p.on('close', () => done(out));
-  p.stdin.end(JSON.stringify({ session_id: 's', cwd: dir, ...message }));
+  p.stdin.end(JSON.stringify({ session_id: path.basename(root) + path.basename(dir), cwd: dir, ...message }));
 });
 
 const count = { pitched: 0, caught: 0, fine: 0, stopped: 0 };

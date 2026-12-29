@@ -84,6 +84,7 @@ It is a text file you can edit:
 - The list stays in the text files above, on your computer.
 - For the check, your last six messages (up to 800 characters each) are kept in the plugin's data folder while the session runs. They are deleted when it ends, or the next day if it was cut off.
 - The check sends your list, those messages and Claude's reply to Claude through your own Claude Code login. Nothing goes to us or anyone else, and there is no tracking.
+- It never reads your keys, tokens or login files. The check starts the `claude` program on your computer, which signs in the way it always does.
 - It doesn't read your memory files or past conversations.
 
 The same text is in [PRIVACY.md](PRIVACY.md).
